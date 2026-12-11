@@ -347,6 +347,13 @@
     transition: transform .5s cubic-bezier(.2, .8, .2, 1.25), opacity .3s ease, background-color .15s ease;
   }
   .fab.show { transform: none; opacity: 1; }
+  .fab.typing { transform: translateY(150%); opacity: 0; pointer-events: none; }
+  /* during the festival: who is on stage right now */
+  .live-dot { display: inline-block; width: .55em; height: .55em; margin-right: .45em; border-radius: 50%; background: #e2463b; box-shadow: 0 0 0 0 rgb(226 70 59 / .6); animation: livedot 1.6s ease-out infinite; vertical-align: .05em; }
+  @keyframes livedot { to { box-shadow: 0 0 0 .55em rgb(226 70 59 / 0); } }
+  .slots tr.now td { background: rgb(230 176 74 / .2); }
+  .onstage { flex: none; padding: .25em .6em; border-radius: 999px; background: #e2463b; color: #fff; font-size: .78rem; font-weight: 700; white-space: nowrap; }
+  .share-btn { margin-top: 18px; }
   .fab:hover { background: #26582f; }
   .fab:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
   .fab svg { width: 20px; height: 20px; flex: none; }
@@ -568,6 +575,7 @@
         <p><b>Not there when your turn comes?</b> It moves to the end of that day’s list. If you still haven’t checked in by then, it’s cancelled automatically and the time goes to the next person.</p>
       </div>
       <p>Questions? <button class="linkish" type="button" data-call>Call the person in charge</button></p>
+      <p>Know a singer or musician? <button class="linkish" type="button" data-share>Send them this page</button></p>
     </div>
   </section>
 
@@ -650,6 +658,7 @@
     <div class="col">
       <p class="ml-big" lang="ml" id="finale-h">ഹരേ കൃഷ്ണ</p>
       <p>Your vettila has reached the Lord. See you at the Ganasabha.</p>
+      <button class="btn share-btn" type="button" data-share>Send this to a musician friend</button>
     </div>
   </section>
 </main>
@@ -1270,9 +1279,11 @@
       if (freeOnly.checked && s && !s.you) return;
       const time = `<td class="t">${span(t, '–')}</td>`;
       const who = (inner, end = '') => `<td class="who"><div class="who-in"><div>${inner}</div>${end}</div></td>`;
-      if (!s) rows.push(`<tr class="free">${time}${who('<b>Free</b>', `<button class="take" type="button" data-turn="${i}">${mine ? 'Move here' : 'Take it'}</button>`)}</tr>`);
-      else if (s.you) rows.push(`<tr class="mine${i === flash ? ' flash' : ''}">${time}${who(`<b>${esc(s.name)}</b><span>${esc(s.art)}${s.piece ? ` · ${esc(s.piece)}` : ''}</span>`, '<span class="you">You</span>')}</tr>`);
-      else rows.push(`<tr>${time}${who(`<b>${esc(s.name)}</b><span>${esc(s.art)}</span>`)}</tr>`);
+      const st = stageNow(), live = st && st.day === showDay && st.turn === i;
+      const badge = live ? '<span class="onstage">On stage</span>' : '';
+      if (!s) rows.push(`<tr class="free${live ? ' now' : ''}">${time}${who('<b>Free</b>', badge || `<button class="take" type="button" data-turn="${i}">${mine ? 'Move here' : 'Take it'}</button>`)}</tr>`);
+      else if (s.you) rows.push(`<tr class="mine${i === flash ? ' flash' : ''}${live ? ' now' : ''}">${time}${who(`<b>${esc(s.name)}</b><span>${esc(s.art)}${s.piece ? ` · ${esc(s.piece)}` : ''}</span>`, badge || '<span class="you">You</span>')}</tr>`);
+      else rows.push(`<tr${live ? ' class="now"' : ''}>${time}${who(`<b>${esc(s.name)}</b><span>${esc(s.art)}</span>`, badge)}</tr>`);
     });
     tbody.innerHTML = rows.join('') || '<tr class="slots-empty"><td colspan="2">No free turns left on this day. Try another day.</td></tr>';
     const free = freeOn(showDay);
@@ -1485,20 +1496,56 @@
   if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => fab.classList.toggle('show', !en.isIntersecting), { threshold: 0.3 }).observe(hero);
   else fab.classList.add('show');
 
-  /* ---------- the countdown ---------- */
+  /* ---------- the countdown, and during the festival: who's on stage now ---------- */
   const OPEN = Date.UTC(FEST.y, FEST.m - 1, FEST.d) + (6 * 60 - IST) * 60000;
   const CLOSE = OPEN + (FEST.days - 1) * 864e5 + 15 * 3600e3;
+  // ?at=2027-04-15T07:10+05:30 shows the page as it will look at that moment (handy for checking)
+  const atParam = new URLSearchParams(location.search).get('at');
+  const SKEW = atParam && !Number.isNaN(Date.parse(atParam)) ? Date.parse(atParam) - Date.now() : 0;
+  // The festival day and the turn being played right now, in Indian time (null outside the festival)
+  function stageNow(now = Date.now() + SKEW) {
+    const local = now + IST * 60000, d = Math.floor((local - Date.UTC(FEST.y, FEST.m - 1, FEST.d)) / 864e5);
+    if (d < 0 || d >= FEST.days) return null;
+    const min = Math.floor((local % 864e5) / 60000);
+    return { day: d, min, turn: TIMES.findIndex((t) => min >= t && min < t + TURN) };
+  }
+  let lastNowTurn = '';
   function tick() {
-    const now = Date.now(), el = $('count');
+    const now = Date.now() + SKEW, el = $('count');
     if (now < OPEN) {
       const s = Math.floor((OPEN - now) / 1000);
       el.innerHTML = `Starts in <b>${Math.floor(s / 86400)} days</b> · <b>${pad(Math.floor(s % 86400 / 3600))}:${pad(Math.floor(s % 3600 / 60))}:${pad(s % 60)}</b>`;
     } else if (now < CLOSE) {
-      el.innerHTML = `On now: <b>day ${Math.floor((now - OPEN) / 864e5) + 1} of ${FEST.days}</b>`;
+      const st = stageNow(now), row = st && slots[st.day];
+      const on = row && st.turn >= 0 ? row[st.turn] : null;
+      const nextAt = row ? row.findIndex((s, i) => s && TIMES[i] > st.min) : -1;
+      const next = nextAt >= 0 ? `Next at <b>${at(TIMES[nextAt])}</b>: ${esc(row[nextAt].name)}` : '';
+      if (on) el.innerHTML = `<span class="live-dot" aria-hidden="true"></span>On stage now: <b>${esc(on.name)}</b> · ${esc(on.art)}${next ? `<br>${next}` : ''}`;
+      else if (next) el.innerHTML = `Day ${st.day + 1} of ${FEST.days} · ${next}`;
+      else el.innerHTML = `Day <b>${st ? st.day + 1 : 1} of ${FEST.days}</b> · no more turns today`;
+      // keep the timetable's "on stage" mark in step as turns change
+      const key = st ? `${st.day}:${st.turn}` : '';
+      if (key !== lastNowTurn) { lastNowTurn = key; if (st && st.day === showDay) renderTable(); }
     } else el.textContent = 'Ganasabha 2027 has ended. Thank you for coming.';
   }
   tick();
   setInterval(tick, 1000);
+
+  /* ---------- send the page to a friend (WhatsApp, or whatever the phone offers) ---------- */
+  const SHARE_URL = 'https://ganasabha.pages.dev/';
+  const SHARE_TEXT = 'Ganasabha 2027 at Thiruvarppu Sree Krishna Temple: book your turn to sing or play on the temple stage.';
+  document.addEventListener('click', async (e) => {
+    if (!(e.target instanceof Element) || !e.target.closest('[data-share]')) return;
+    if (navigator.share) {
+      try { await navigator.share({ title: 'Ganasabha 2027', text: SHARE_TEXT, url: SHARE_URL }); return; }
+      catch (er) { if (er && er.name === 'AbortError') return; }
+    }
+    window.open(`https://wa.me/?text=${encodeURIComponent(`${SHARE_TEXT} ${SHARE_URL}`)}`, '_blank', 'noopener');
+  });
+
+  /* ---------- the Call button steps aside while you type, so it never covers the form ---------- */
+  document.addEventListener('focusin', (e) => { if (e.target instanceof Element && e.target.matches('input, select, textarea')) fab.classList.add('typing'); });
+  document.addEventListener('focusout', () => setTimeout(() => { if (!(document.activeElement instanceof Element && document.activeElement.matches('input, select, textarea'))) fab.classList.remove('typing'); }, 50));
 
   /* ---------- cards rise into place as you reach them ---------- */
   const cards = document.querySelectorAll('.reveal');
