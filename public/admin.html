@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ganasabha bookings: person in charge</title>
+<style>
+  :root { --ink: #2a1a10; --soft: #6b5240; --cream: #fbf3e4; --kumkum: #a8261f; --line: rgb(168 120 40 / .35); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  p { margin: 0 0 14px; color: var(--soft); }
+  form { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+  input { flex: 1 1 220px; padding: .65em .8em; font: inherit; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; }
+  button { padding: .6em 1em; font: inherit; font-weight: 700; border: 0; border-radius: 8px; background: var(--kumkum); color: #fff; cursor: pointer; }
+  button.ghost { background: transparent; color: var(--kumkum); border: 1.5px solid var(--kumkum); padding: .35em .7em; font-size: .9rem; }
+  .err { color: var(--kumkum); font-weight: 700; }
+  h2 { font-size: 1.1rem; margin: 26px 0 8px; padding-bottom: 6px; border-bottom: 2px solid var(--line); }
+  .row { display: grid; grid-template-columns: 7.5em minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .t { font-weight: 700; color: var(--kumkum); white-space: nowrap; }
+  .who b { display: block; }
+  .who span { color: var(--soft); font-size: .92rem; }
+  .who a { color: var(--ink); font-weight: 700; }
+  .acts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .empty { color: var(--soft); padding: 10px 0; }
+  @media (max-width: 560px) { .row { grid-template-columns: minmax(0, 1fr); } .acts { justify-content: flex-start; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ganasabha bookings</h1>
+  <p>For the person in charge. Everyone’s turns, with their phone numbers. Keep the admin key private.</p>
+  <form id="key-form">
+    <input type="password" id="key" placeholder="Admin key" autocomplete="current-password" required>
+    <button type="submit">Show bookings</button>
+  </form>
+  <p class="err" id="err" role="alert"></p>
+  <div id="list"></div>
+</main>
+<script>
+{
+  const FEST = { y: 2027, m: 4, d: 15, days: 10 };
+  const TIMES = [];
+  for (const [a, b] of [[360, 720], [960, 1260]]) for (let t = a; t + 30 <= b; t += 30) TIMES.push(t);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const at = (m) => { const h = Math.floor(m / 60), mm = String(m % 60).padStart(2, '0'); return h === 12 && mm === '00' ? '12 noon' : `${(h + 11) % 12 + 1}:${mm} ${h < 12 ? 'am' : 'pm'}`; };
+  const dayName = (i) => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(Date.UTC(FEST.y, FEST.m - 1, FEST.d + i)));
+  const $ = (id) => document.getElementById(id);
+  let key = '';
+  try { key = sessionStorage.getItem('gs-admin') || ''; } catch (e) {}
+
+  async function call(path, body) {
+    const r = await fetch(`/api/${path}`, body
+      ? { method: 'POST', headers: { 'content-type': 'application/json', 'x-admin-key': key }, body: JSON.stringify(body) }
+      : { headers: { 'x-admin-key': key }, cache: 'no-store' });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(data.error || 'Something went wrong.');
+    return data;
+  }
+  async function load() {
+    $('err').textContent = '';
+    try {
+      const { bookings } = await call('admin');
+      try { sessionStorage.setItem('gs-admin', key); } catch (e) {}
+      $('key-form').hidden = true;
+      const byDay = Array.from({ length: FEST.days }, () => []);
+      for (const b of bookings) if (byDay[b.day]) byDay[b.day].push(b);
+      $('list').innerHTML = `<p>${bookings.length} of ${FEST.days * TIMES.length} turns booked.</p>` + byDay.map((list, d) => `
+        <h2>${esc(dayName(d))} · ${list.length} booked</h2>
+        ${list.length ? list.map((b) => `
+          <div class="row">
+            <span class="t">${esc(at(TIMES[b.turn]))}</span>
+            <div class="who"><b>${esc(b.name)}</b><span>${esc(b.art)}${b.piece ? ` · ${esc(b.piece)}` : ''} · <a href="tel:${esc(b.phone)}">${esc(b.phone)}</a></span></div>
+            <div class="acts">
+              <button class="ghost" type="button" data-act="noshow" data-id="${esc(b.id)}">Not here: move to end</button>
+              <button class="ghost" type="button" data-act="cancel" data-id="${esc(b.id)}">Cancel</button>
+            </div>
+          </div>`).join('') : '<p class="empty">No bookings yet.</p>'}`).join('');
+    } catch (e) {
+      $('key-form').hidden = false;
+      $('err').textContent = e.message;
+    }
+  }
+  $('key-form').addEventListener('submit', (e) => { e.preventDefault(); key = $('key').value.trim(); load(); });
+  $('list').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-act]');
+    if (!b) return;
+    if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to confirm'; return; }
+    try {
+      const r = await call(`admin/${b.dataset.act}`, { id: b.dataset.id });
+      if (r.cancelled) alert('No free turn was left that day, so this turn was cancelled.');
+    } catch (er) { $('err').textContent = er.message; }
+    load();
+  });
+  if (key) load();
+}
+</script>
+</body>
+</html>

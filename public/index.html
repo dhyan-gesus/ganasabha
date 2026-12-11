@@ -1,0 +1,1529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thiruvarppu Sree Krishna Temple</title>
+<meta name="description" content="An unofficial guide to Thiruvarppu Sree Krishna Swamy Temple in Kottayam, Kerala: the temple that opens at 2 am for its hungry Krishna.">
+<meta name="theme-color" content="#140d09">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23140d09'/%3E%3Cpath d='M32 10c9 9 13 17 13 25a13 13 0 0 1-26 0c0-8 4-16 13-25z' fill='%23e8b54a'/%3E%3Cpath d='M32 24c4 4 6 8 6 12a6 6 0 0 1-12 0c0-4 2-8 6-12z' fill='%23fff3d6'/%3E%3Crect x='14' y='48' width='36' height='6' rx='3' fill='%23b8322a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700&family=Noto+Serif+Malayalam:wght@600;800&family=Rozha+One&display=swap">
+<link rel="preload" as="image" href="media/aarattu-1280.jpg" imagesrcset="media/aarattu-1280.jpg 1280w, media/aarattu-2244.jpg 2244w" imagesizes="(min-aspect-ratio: 1/1) 80vh, 80vh">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  /* A real photograph of a temple elephant carrying the deity fills the screen. Tap it, and a handful of real
+     betel leaves (cut out of photographs) is thrown from where you stand: they fly in an arc to the idol,
+     spinning, blurred while they're close to you and sharp at the elephant, then flutter down behind the
+     people in front. Content sits on cream "kasavu" cards over the photo. */
+  :root {
+    --ink: #26150e;
+    --ink-soft: #5d4537;
+    --kumkum: #a8231b;
+    --kumkum-deep: #7a1a12;
+    --brass: #a8782a;
+    --gold: #e6b04a;
+    --gold-deep: #b9852c;
+    --gold-light: #f3c76e;
+    --cream: #fbf4e6;
+    --milk: #fff8ec;
+    --paper: rgb(251 244 230 / .94);
+    --line: rgb(168 120 40 / .26);
+    --night: #140d09;
+    --display: "Rozha One", Georgia, serif;
+    --ml: "Noto Serif Malayalam", "Manjari", "Nirmala UI", serif;
+    --body: "Manjari", "Segoe UI", system-ui, sans-serif;
+    color-scheme: light;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--night); scroll-behavior: smooth; }
+  body { margin: 0; background: var(--night); color: var(--ink); font: 400 1.0625rem/1.65 var(--body); -webkit-text-size-adjust: 100%; }
+  a { color: var(--kumkum-deep); }
+
+  /* ---------- the fixed scene ---------- */
+  .stage { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: #1b120c; }
+  .backdrop { display: none; position: absolute; inset: -60px; background: #1b120c url(media/aarattu-1280.jpg) 50% 32% / cover no-repeat; filter: blur(30px) brightness(.5) saturate(.85); }
+  /* where the script can't place it, the photo still fills the screen around the idol */
+  #photo { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 52.6% 31%; transform-origin: 0 0; }
+  .js #photo { opacity: 0; transition: opacity .9s ease; will-change: transform; }
+  .js #photo.ready { opacity: 1; }
+  #leaves { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  /* The scene is alive: the "camera" drifts very slowly, as if someone were filming by hand; the light on
+     the idol swells and settles like the sun coming through cloud; gold catches the light; a few flowers drift down. */
+  .cam { position: absolute; inset: 0; transform-origin: 50% 33%; animation: cam 28s ease-in-out infinite alternate; will-change: transform; }
+  @keyframes cam {
+    0% { transform: scale(1.012) translate3d(0, 0, 0); }
+    50% { transform: scale(1.03) translate3d(-.7%, .3%, 0); }
+    100% { transform: scale(1.02) translate3d(.5%, -.25%, 0); }
+  }
+  .sun { position: absolute; inset: 0; mix-blend-mode: soft-light; opacity: .2; animation: sun 9s ease-in-out infinite alternate;
+    background: radial-gradient(ellipse 70% 42% at var(--sx, 50%) var(--sy, 33%), rgb(255 214 140 / .9), rgb(255 190 110 / 0) 72%); }
+  @keyframes sun { 0% { opacity: .1; } 45% { opacity: .55; } 100% { opacity: .22; } }
+  #fx { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .scrim {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgb(14 9 6 / .42) 0%, rgb(14 9 6 / 0) 13%, rgb(14 9 6 / 0) 44%, rgb(14 9 6 / .5) 62%, rgb(14 9 6 / .9) 100%);
+  }
+  @media (min-aspect-ratio: 1/1) {
+    .backdrop { display: block; }
+    #photo { object-fit: contain; object-position: 100% 50%; }
+    .js #photo { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%); mask-image: linear-gradient(90deg, transparent 0, #000 16%); }
+    .scrim { background: linear-gradient(90deg, rgb(14 9 6 / .82) 0%, rgb(14 9 6 / .6) 32%, rgb(14 9 6 / 0) 58%), linear-gradient(0deg, rgb(14 9 6 / .55) 0%, rgb(14 9 6 / 0) 28%); }
+  }
+
+  /* ---------- page ---------- */
+  main { position: relative; z-index: 1; }
+  .wrap {
+    padding-left: max(18px, env(safe-area-inset-left, 0px));
+    padding-right: max(18px, env(safe-area-inset-right, 0px));
+  }
+  .col { width: min(100%, 580px); margin-left: clamp(0px, 5vw, 80px); }
+
+  .hero { min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; }
+  .hero .col { padding-bottom: max(26px, env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 10px; }
+  .eyebrow {
+    margin: 0; display: flex; align-items: center; gap: .7em;
+    font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-light);
+  }
+  .eyebrow::before { content: ""; width: 30px; height: 2px; background: currentColor; flex: none; }
+  .ml-name { margin: 0; font-family: var(--ml); font-weight: 800; font-size: clamp(1.25rem, 2.6vw, 2.05rem); line-height: 1.5; color: var(--gold-light); text-shadow: 0 1px 16px rgb(0 0 0 / .5); }
+  .name {
+    margin: 0; font-family: var(--display); font-weight: 400;
+    font-size: clamp(2.55rem, 6.2vw, 5.6rem); line-height: .98; color: var(--milk);
+    text-wrap: balance; text-shadow: 0 2px 30px rgb(0 0 0 / .5);
+  }
+  .name .word { display: inline-block; white-space: nowrap; }
+  .name .accent { color: var(--gold-light); }
+  .name .ch { display: inline-block; }
+  .lede { margin: 2px 0 0; max-width: 34ch; font-size: clamp(1.04rem, 1.5vw, 1.25rem); line-height: 1.55; color: rgb(255 248 236 / .92); text-shadow: 0 1px 14px rgb(0 0 0 / .55); }
+  .today {
+    margin: 4px 0 0; display: inline-flex; flex-wrap: wrap; gap: 2px 14px; align-self: flex-start;
+    padding: 7px 13px; border-radius: 12px; background: rgb(20 12 8 / .5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    font-size: .84rem; color: rgb(255 248 236 / .78); font-variant-numeric: tabular-nums;
+  }
+  .today b { color: var(--milk); font-weight: 700; }
+  .actions { margin-top: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+  .offer {
+    display: inline-flex; align-items: center; gap: .55em; white-space: nowrap;
+    padding: .7em 1.2em; border: 0; border-radius: 999px; background: var(--kumkum); color: var(--milk);
+    font: 700 1rem/1.2 var(--body); cursor: pointer; transition: background-color .15s ease;
+    box-shadow: 0 6px 20px rgb(0 0 0 / .3);
+  }
+  .offer .ml { font-family: var(--ml); font-weight: 600; font-size: .9em; color: var(--gold-light); }
+  .offer:hover { background: var(--kumkum-deep); }
+  .offer:active { transform: translateY(1px); }
+  .offer:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+  .welcome { margin: 0 0 -4px; font-size: 1rem; font-weight: 700; color: rgb(255 248 236 / .86); text-shadow: 0 1px 12px rgb(0 0 0 / .5); }
+  .fest {
+    margin: 4px 0 0; align-self: flex-start; display: grid; gap: 2px;
+    padding: 10px 15px; border-radius: 12px; border: 1px solid rgb(243 199 110 / .35);
+    background: rgb(20 12 8 / .55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+  .fest p { margin: 0; }
+  .fest-name { font-size: .92rem; font-weight: 700; color: var(--gold-light); }
+  .fest-name [lang="ml"] { font-family: var(--ml); font-weight: 600; margin-right: .45em; }
+  .fest-when { font-size: 1.06rem; color: rgb(255 248 236 / .85); font-variant-numeric: tabular-nums; }
+  .fest-when b { color: var(--milk); white-space: nowrap; }
+  .join {
+    display: inline-flex; align-items: center; white-space: nowrap;
+    padding: .7em 1.25em; border-radius: 999px; background: var(--milk); color: var(--kumkum-deep);
+    font-weight: 700; text-decoration: none; transition: background-color .15s ease; box-shadow: 0 6px 20px rgb(0 0 0 / .3);
+  }
+  .join:hover { background: #fff; }
+  .join:active { transform: translateY(1px); }
+  .join:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+  .hint { margin: 0; font-size: .9rem; color: rgb(255 248 236 / .75); text-shadow: 0 1px 10px rgb(0 0 0 / .6); }
+
+  .js .hero :is(.ch, .fx) { animation: rise .9s cubic-bezier(.2, .8, .2, 1.12) backwards; }
+  .js .hero .ch { animation-delay: calc(200ms + var(--i) * 38ms); }
+  .js .hero .fx { animation-name: fadeUp; animation-duration: .8s; animation-timing-function: ease-out; animation-delay: var(--d, 700ms); }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(.6em) rotate(9deg) scale(.92); filter: blur(6px); }
+    55% { filter: blur(0); }
+    to { opacity: 1; transform: none; filter: none; }
+  }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  .panel { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding-block: 12vh; }
+  .card {
+    position: relative; background: var(--paper);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    padding: 34px clamp(20px, 3vw, 36px) 30px; border-radius: 6px;
+    box-shadow: 0 24px 60px rgb(0 0 0 / .4), 0 2px 6px rgb(0 0 0 / .18);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  /* kasavu: the gold border of a Kerala mundu */
+  .card::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 12px; border-radius: 6px 6px 0 0;
+    background:
+      linear-gradient(var(--gold-deep), var(--gold-deep)) 0 2px / 100% 1.5px no-repeat,
+      repeating-linear-gradient(90deg, var(--gold) 0 12px, var(--gold-deep) 12px 14px) 0 5px / 100% 5px no-repeat;
+  }
+  .label { margin: 0; font-family: var(--ml); font-weight: 600; font-size: 1rem; line-height: 1.6; color: var(--kumkum); }
+  .card h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.05; text-wrap: balance; }
+  .card p { margin: 0; color: var(--ink-soft); }
+  .card p.big { color: var(--ink); font-size: 1.12rem; }
+
+  .day { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 0; }
+  .day li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 14px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .day li:last-child { border-bottom: 0; }
+  .day .t { color: var(--kumkum-deep); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.3; }
+  .day .what { color: var(--ink-soft); }
+  .day .what b { display: block; color: var(--ink); }
+  .sun-today { padding: 10px 14px; border-radius: 4px; background: rgb(230 176 74 / .16); color: var(--ink); font-size: .95rem; font-variant-numeric: tabular-nums; }
+  .small { font-size: .9rem; }
+
+  .facts { margin: 2px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .facts div { padding: 12px; border-radius: 4px; background: rgb(230 176 74 / .14); }
+  .facts dt { font-family: var(--display); font-size: 1.6rem; line-height: 1.1; color: var(--ink); }
+  .facts dd { margin: 2px 0 0; font-size: .86rem; line-height: 1.35; color: var(--ink-soft); }
+  .rule { padding: 13px 15px; border-radius: 4px; background: rgb(168 35 27 / .08); display: grid; gap: 6px; }
+  .rule p { color: var(--ink); }
+  .sample { font-size: .86rem; font-style: italic; }
+  .shot { margin: 2px 0 0; }
+  .shot img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
+  .shot figcaption { margin-top: 6px; font-size: .82rem; color: var(--ink-soft); }
+  .btn {
+    align-self: flex-start; display: inline-flex; align-items: center; gap: .5em; margin-top: 4px;
+    padding: .72em 1.25em; border-radius: 999px; background: var(--kumkum); color: var(--cream);
+    font-weight: 700; text-decoration: none; transition: background-color .15s ease;
+  }
+  .btn:hover { background: var(--kumkum-deep); }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  button.btn { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+  /* the main button on a card breathes like a lamp, so the eye finds it */
+  .glow { animation: glow 2.8s ease-in-out infinite; }
+  @keyframes glow { 0%, 100% { box-shadow: 0 0 0 0 rgb(230 176 74 / 0); } 50% { box-shadow: 0 0 0 7px rgb(230 176 74 / .38); } }
+  .linkish { border: 0; padding: 0; background: none; font: inherit; font-weight: 700; color: var(--kumkum-deep); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+  /* ---------- livelier: each card rises into place as you reach it ---------- */
+  .js .reveal { opacity: 0; transform: translateY(34px); transition: opacity .7s ease, transform .9s cubic-bezier(.2, .8, .2, 1); }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  .fest-count { font-size: .9rem; color: rgb(255 248 236 / .78); font-variant-numeric: tabular-nums; }
+  .fest-count b { color: var(--gold-light); font-weight: 700; }
+
+  /* how many turns are left, as a filling lamp-wick bar */
+  .meter { display: grid; gap: 7px; padding: 13px 15px; border-radius: 4px; background: rgb(230 176 74 / .14); }
+  .meter-top { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .meter-top b { font-family: var(--display); font-weight: 400; font-size: 1.7rem; line-height: 1; color: var(--kumkum); margin-right: .15em; }
+  .meter-bar { height: 10px; border-radius: 99px; background: rgb(168 120 40 / .2); overflow: hidden; }
+  .meter-bar span { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--gold), var(--kumkum)); transition: width 1.4s cubic-bezier(.2, .8, .2, 1); }
+
+  /* ---------- the booking form ---------- */
+  .form { display: grid; gap: 18px; }
+  .form[hidden], .pass[hidden] { display: none; }
+  .fld { display: grid; gap: 7px; margin: 0; padding: 0; border: 0; min-width: 0; }
+  .fld-name { padding: 0; font-weight: 700; color: var(--ink); }
+  .fld-name i { font-style: normal; font-weight: 400; font-size: .88rem; color: var(--ink-soft); margin-left: .3em; }
+  .form input[type="text"], .form input[type="tel"], .form select {
+    width: 100%; min-width: 0; padding: .68em .85em; border: 1.5px solid rgb(168 120 40 / .5); border-radius: 8px;
+    background: var(--milk); color: var(--ink); font: inherit; font-size: 1.05rem;
+  }
+  .form input[type="text"]:focus, .form input[type="tel"]:focus, .form select:focus { outline: 2px solid var(--kumkum); outline-offset: 1px; border-color: transparent; }
+  .fld-help { font-size: .85rem; color: var(--ink-soft); }
+  .form button[disabled] { opacity: .7; cursor: progress; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips label { position: relative; }
+  .chips input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+  .chips span {
+    display: inline-block; padding: .48em .95em; border-radius: 999px; border: 1.5px solid rgb(168 120 40 / .5);
+    background: var(--milk); color: var(--ink); font-weight: 700; font-size: .95rem;
+    transition: background-color .15s ease, color .15s ease, border-color .15s ease, transform .15s ease;
+  }
+  .chips input:checked + span { background: var(--kumkum); border-color: var(--kumkum); color: var(--cream); transform: scale(1.05); }
+  .chips input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .chips label:active span { transform: scale(.97); }
+  .picked { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; padding: 10px 13px; border-radius: 4px; background: rgb(230 176 74 / .2); color: var(--ink) !important; }
+  .picked[hidden] { display: none; }
+  .form-error { color: var(--kumkum-deep) !important; font-weight: 700; }
+  .form-error:empty { display: none; }
+  .test-note { font-size: .88rem; }
+
+  /* ---------- your turn: a ticket that stamps itself ---------- */
+  .pass {
+    position: relative; overflow: hidden; display: grid; gap: 10px; padding: 24px 18px 18px; border-radius: 10px;
+    background: radial-gradient(120% 90% at 100% 0%, #5a2a16, #2a160d 60%); color: var(--cream);
+    box-shadow: 0 16px 34px rgb(0 0 0 / .28);
+  }
+  .pass::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 11px;
+    background:
+      linear-gradient(var(--gold-deep), var(--gold-deep)) 0 2px / 100% 1.5px no-repeat,
+      repeating-linear-gradient(90deg, var(--gold) 0 12px, var(--gold-deep) 12px 14px) 0 5px / 100% 5px no-repeat;
+  }
+  .card .pass p { color: rgb(255 248 236 / .82); }
+  .pass-head { display: flex; justify-content: space-between; gap: 10px; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-light); }
+  .pass-tag { padding: 1px 7px; border: 1px dashed currentColor; border-radius: 4px; }
+  .card .pass .pass-ml { font-family: var(--ml); font-weight: 600; color: var(--gold-light); }
+  .card .pass .pass-name { font-family: var(--display); font-size: clamp(1.9rem, 7vw, 2.5rem); line-height: 1.05; color: var(--milk); overflow-wrap: anywhere; }
+  .pass-when { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 12px 0; border-block: 1px dashed rgb(243 199 110 / .45); }
+  .pass-when span { display: block; font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-light); }
+  .pass-when b { display: block; font-size: 1.08rem; line-height: 1.3; color: var(--milk); font-variant-numeric: tabular-nums; }
+  .card .pass .pass-arrive b { color: var(--milk); }
+  .pass-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .pass-actions button {
+    padding: .55em 1em; border-radius: 999px; border: 1.5px solid rgb(243 199 110 / .6); background: transparent;
+    color: var(--cream); font: inherit; font-weight: 700; font-size: .92rem; cursor: pointer; transition: background-color .15s ease;
+  }
+  .pass-actions button:hover { background: rgb(243 199 110 / .15); }
+  .pass-actions .pa-main { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+  .pass-actions .pa-main:hover { background: var(--gold-light); }
+  .pass-actions button:active { transform: translateY(1px); }
+  .pass-stamp {
+    position: absolute; right: 14px; top: 64px; padding: 3px 10px; border: 2.5px solid #7fd08f; border-radius: 6px;
+    color: #7fd08f; font-weight: 700; font-size: .9rem; letter-spacing: .14em; text-transform: uppercase; transform: rotate(-11deg); opacity: .9;
+  }
+  .pass.new { animation: passIn .75s cubic-bezier(.2, .8, .2, 1.1) both; }
+  .pass.new .pass-stamp { animation: stamp .45s cubic-bezier(.3, 0, .3, 1) .6s both; }
+  @keyframes passIn { from { opacity: 0; transform: translateY(22px) scale(.95) rotate(-1.5deg); } to { opacity: 1; transform: none; } }
+  @keyframes stamp { from { opacity: 0; transform: rotate(-11deg) scale(2.4); } 70% { opacity: 1; transform: rotate(-11deg) scale(.94); } to { opacity: .9; transform: rotate(-11deg) scale(1); } }
+
+  /* ---------- the timetable ---------- */
+  .day-tabs { display: flex; gap: 8px; margin: 0 -4px; padding: 4px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .day-tabs::-webkit-scrollbar { display: none; }
+  .day-tabs.more { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); }
+  .day-tab {
+    flex: none; scroll-snap-align: start; display: grid; justify-items: center; gap: 1px; min-width: 62px; padding: 7px 8px 6px;
+    border-radius: 12px; border: 1.5px solid rgb(168 120 40 / .45); background: var(--milk); color: var(--ink);
+    font: inherit; line-height: 1.15; cursor: pointer; transition: background-color .15s ease, transform .15s ease;
+  }
+  .day-tab small { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+  .day-tab b { font-family: var(--display); font-weight: 400; font-size: 1.45rem; line-height: 1.05; }
+  .day-tab i { font-style: normal; font-size: .72rem; color: #2f6b3a; font-weight: 700; }
+  .day-tab[aria-selected="true"] { background: var(--kumkum); border-color: var(--kumkum); color: var(--cream); transform: translateY(-2px); }
+  .day-tab[aria-selected="true"] :is(small, i) { color: rgb(255 248 236 / .85); }
+  .day-tab.mine { box-shadow: inset 0 -4px 0 var(--gold); }
+  .day-tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .day-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 14px; }
+  .day-sum { color: var(--ink) !important; font-variant-numeric: tabular-nums; }
+  .toggle { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: .92rem; color: var(--ink); cursor: pointer; }
+  .toggle input { width: 18px; height: 18px; accent-color: var(--kumkum); margin: 0; }
+  .slots { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .slots th { padding: 0 8px 7px 0; border-bottom: 1.5px solid rgb(168 120 40 / .45); text-align: left; font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+  .slots td { padding: 10px 8px 10px 0; border-bottom: 1px solid var(--line); vertical-align: middle; transition: background-color .4s ease; }
+  .slots .t { width: 1%; padding-right: 12px; white-space: nowrap; font-weight: 700; color: var(--kumkum-deep); }
+  .slots .who b { display: block; line-height: 1.3; color: var(--ink); overflow-wrap: anywhere; }
+  .slots .who-in > div > span { display: block; font-size: .86rem; line-height: 1.3; color: var(--ink-soft); overflow-wrap: anywhere; }
+  .slots .who { padding-right: 0; }
+  .who-in { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .who-in > div { min-width: 0; }
+  .who-in > :is(button, .you) { flex: none; }
+  .slots tr.free .who b { color: #2f6b3a; }
+  .slots tr.mine td { background: rgb(230 176 74 / .3); }
+  .slots tr.mine td:first-child { box-shadow: inset 4px 0 0 var(--kumkum); padding-left: 10px; }
+  .slots tr.brk td { padding: 8px; text-align: center; font-size: .84rem; letter-spacing: .06em; color: var(--ink-soft); background: rgb(168 120 40 / .1); }
+  .slots tr.flash td { animation: flash 1.6s ease; }
+  @keyframes flash { 0%, 35% { background: rgb(230 176 74 / .75); } 100% { background: rgb(230 176 74 / .3); } }
+  .take {
+    padding: .38em .85em; border-radius: 999px; border: 1.5px solid var(--kumkum); background: transparent;
+    color: var(--kumkum); font: inherit; font-weight: 700; font-size: .88rem; cursor: pointer; transition: background-color .15s ease, color .15s ease;
+  }
+  .take:hover { background: var(--kumkum); color: var(--cream); }
+  .take:active { transform: translateY(1px); }
+  .you { display: inline-block; padding: .25em .6em; border-radius: 999px; background: var(--kumkum); color: var(--cream); font-size: .8rem; font-weight: 700; }
+  .slots-empty td { padding: 18px 0; text-align: center; color: var(--ink-soft); }
+
+  /* ---------- fun facts ---------- */
+  .fun { width: 100%; border-collapse: collapse; }
+  .fun th, .fun td { padding: 13px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .fun tr:last-child > * { border-bottom: 0; }
+  .fun th { width: 36%; padding-right: 18px; font-family: var(--display); font-weight: 400; font-size: 1.16rem; line-height: 1.2; color: var(--ink); }
+  .fun th small { display: block; margin-bottom: 3px; font-family: var(--body); font-size: .7rem; font-weight: 700; letter-spacing: .16em; color: var(--kumkum); }
+  .fun td { color: var(--ink-soft); }
+  .fun td b { color: var(--ink); }
+  .js .fun tr > * { opacity: 0; transform: translateX(-14px); }
+  .js .in .fun tr > * { animation: rowIn .6s cubic-bezier(.2, .8, .2, 1) forwards; animation-delay: calc(200ms + var(--r) * 75ms); }
+  @keyframes rowIn { to { opacity: 1; transform: none; } }
+
+  /* ---------- call the person in charge ---------- */
+  .fab {
+    position: fixed; z-index: 5; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px));
+    display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px 12px 14px; border: 0; border-radius: 999px;
+    background: #2f6b3a; color: #fff; font: 700 1rem/1 var(--body); cursor: pointer;
+    box-shadow: 0 10px 26px rgb(0 0 0 / .38); transform: translateY(150%); opacity: 0;
+    transition: transform .5s cubic-bezier(.2, .8, .2, 1.25), opacity .3s ease, background-color .15s ease;
+  }
+  .fab.show { transform: none; opacity: 1; }
+  .fab:hover { background: #26582f; }
+  .fab:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+  .fab svg { width: 20px; height: 20px; flex: none; }
+  .fab::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px solid #5fbf72; opacity: 0; }
+  .fab.show::after { animation: ring 3.2s ease-out 1s infinite; }
+  @keyframes ring { 0% { opacity: .9; transform: scale(1); } 45%, 100% { opacity: 0; transform: scale(1.35, 1.6); } }
+  .sheet {
+    width: min(420px, calc(100% - 24px)); max-width: none; padding: 0; border: 0; border-radius: 14px;
+    background: var(--cream); color: var(--ink); box-shadow: 0 30px 80px rgb(0 0 0 / .5);
+  }
+  .sheet::backdrop { background: rgb(14 9 6 / .62); }
+  .sheet[open] { animation: sheetIn .4s cubic-bezier(.2, .8, .2, 1.1); }
+  @keyframes sheetIn { from { opacity: 0; transform: translateY(30px) scale(.97); } to { opacity: 1; transform: none; } }
+  .sheet-in { position: relative; display: grid; gap: 10px; padding: 30px 22px 20px; }
+  .sheet-in::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 12px; border-radius: 14px 14px 0 0;
+    background:
+      linear-gradient(var(--gold-deep), var(--gold-deep)) 0 2px / 100% 1.5px no-repeat,
+      repeating-linear-gradient(90deg, var(--gold) 0 12px, var(--gold-deep) 12px 14px) 0 5px / 100% 5px no-repeat;
+  }
+  .sheet h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 2rem; line-height: 1.05; }
+  .sheet p { margin: 0; color: var(--ink-soft); }
+  .person { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 8px; background: rgb(230 176 74 / .16); }
+  .avatar { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--kumkum); color: var(--cream); font-family: var(--display), var(--ml); font-size: 1.4rem; }
+  .person b { display: block; color: var(--ink); }
+  .person span { display: block; font-size: .9rem; color: var(--ink-soft); }
+  .call { background: #2f6b3a; }
+  .call:hover { background: #26582f; }
+  .call[aria-disabled="true"] { background: #b9ab98; color: var(--ink-soft); cursor: not-allowed; }
+  .sheet-close { justify-self: end; padding: .5em .9em; border: 0; border-radius: 999px; background: transparent; color: var(--ink-soft); font: inherit; font-weight: 700; cursor: pointer; }
+  .sheet-close:hover { background: rgb(168 120 40 / .14); }
+
+  .toast {
+    position: fixed; z-index: 6; left: 0; right: 0; bottom: calc(max(16px, env(safe-area-inset-bottom, 0px)) + 64px);
+    display: flex; align-items: center; gap: 14px; width: max-content; max-width: calc(100% - 32px); margin-inline: auto;
+    padding: 11px 12px 11px 18px; border-radius: 12px;
+    background: #21130c; color: var(--cream); font-size: .95rem; box-shadow: 0 12px 30px rgb(0 0 0 / .45);
+    transform: translateY(20px); opacity: 0; pointer-events: none; transition: transform .3s ease, opacity .3s ease;
+  }
+  .toast.show { transform: none; opacity: 1; pointer-events: auto; }
+  .toast button { padding: 4px 6px; border: 0; background: none; color: var(--gold-light); font: inherit; font-weight: 700; cursor: pointer; }
+  .toast button[hidden] { display: none; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .finale { min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; }
+  .finale .col { padding-bottom: max(40px, 8svh); display: flex; flex-direction: column; gap: 8px; }
+  .finale .ml-big { margin: 0; font-family: var(--ml); font-weight: 800; font-size: clamp(2.4rem, 6vw, 4.6rem); line-height: 1.3; color: var(--gold-light); text-shadow: 0 2px 26px rgb(0 0 0 / .55); }
+  .finale p { margin: 0; max-width: 34ch; font-size: 1.12rem; color: rgb(255 248 236 / .92); text-shadow: 0 1px 14px rgb(0 0 0 / .6); }
+
+  .foot { position: relative; z-index: 1; background: var(--cream); }
+  .foot::before {
+    content: ""; display: block; height: 14px;
+    background:
+      linear-gradient(var(--gold-deep), var(--gold-deep)) 0 2px / 100% 1.5px no-repeat,
+      repeating-linear-gradient(90deg, var(--gold) 0 12px, var(--gold-deep) 12px 14px) 0 6px / 100% 6px no-repeat;
+  }
+  .foot-in { max-width: 1100px; margin: 0 auto; padding-block: 30px 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 48px; }
+  .foot h3 { margin: 0 0 6px; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--kumkum-deep); }
+  .foot p { margin: 0 0 8px; font-size: .9rem; color: var(--ink-soft); }
+
+  @media (min-aspect-ratio: 1/1) {
+    .hero { align-items: center; }
+    .hero .col { padding-bottom: 0; }
+    .finale { align-items: center; }
+    .finale .col { padding-bottom: 0; }
+  }
+  @media (max-width: 860px) {
+    .col { margin-left: 0; }
+    .panel { align-items: flex-start; padding-block: 8svh 40svh; }
+    .facts { grid-template-columns: minmax(0, 1fr); }
+    .foot-in { grid-template-columns: minmax(0, 1fr); }
+  }
+  /* phones: keep the idol and its frame clear of the words. The place is in the Malayalam name, today's
+     sunset is in the timings card, and the Offer button stands in for the tap hint. */
+  @media (max-aspect-ratio: 1/1) and (max-width: 600px) {
+    .eyebrow, .today, .hint { display: none; }
+    .ml-name { font-size: min(1.05rem, 4.5vw); white-space: nowrap; }
+    .offer .ml { display: none; }
+    .offer, .join { padding: .65em 1.05em; font-size: .95rem; }
+    .fest-when { font-size: 1rem; }
+  }
+  @media (max-aspect-ratio: 1/1) and (max-height: 720px) {
+    .hero .col { gap: 7px; }
+    .eyebrow, .today, .ml-name, .hint { display: none; }
+    .name { font-size: 2.3rem; }
+    .lede { font-size: .98rem; }
+  }
+  @media (max-width: 600px) {
+    .sheet { margin: auto auto max(12px, env(safe-area-inset-bottom, 0px)); }
+    .fab span { display: none; }
+    .fab { padding: 15px; }
+    .toast { bottom: calc(max(16px, env(safe-area-inset-bottom, 0px)) + 74px); }
+  }
+  @media (max-width: 460px) {
+    .fun th, .fun td { display: block; width: auto; }
+    .fun th { padding: 13px 0 3px; border-bottom: 0; }
+    .fun td { padding-top: 0; }
+    .slots .t { font-size: .9rem; padding-right: 8px; }
+    .slots td { padding-right: 6px; }
+    .take { padding: .36em .7em; font-size: .84rem; }
+  }
+  @media (max-width: 420px) {
+    .day li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal, .js .fun tr > * { opacity: 1; transform: none; transition: none; animation: none !important; }
+    .glow, .fab.show::after, .pass.new, .pass.new .pass-stamp, .slots tr.flash td { animation: none !important; }
+    .fab { transition: none; }
+    .js .hero :is(.ch, .fx) { animation: none !important; }
+    .js #photo { transition: none; }
+    .cam, .sun { animation: none !important; }
+    #fx { display: none; }
+    .offer, .hint { display: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage" aria-hidden="true">
+  <div class="backdrop"></div>
+  <div class="cam">
+    <img id="photo" src="media/aarattu-1280.jpg" srcset="media/aarattu-1280.jpg 1280w, media/aarattu-2244.jpg 2244w" sizes="(min-aspect-ratio: 1/1) 80vh, 80vh" width="2244" height="2808" alt="" decoding="async" fetchpriority="high">
+    <div class="sun"></div>
+    <canvas id="fx"></canvas>
+    <canvas id="leaves"></canvas>
+  </div>
+  <div class="scrim"></div>
+</div>
+
+<main>
+  <header class="hero wrap">
+    <div class="col">
+      <p class="eyebrow fx" style="--d: 900ms">Thiruvarppu · Kottayam · Kerala</p>
+      <p class="ml-name fx" lang="ml" style="--d: 120ms">തിരുവാർപ്പ് ക്ഷേത്രത്തിലേക്ക് സ്വാഗതം</p>
+      <p class="welcome fx" style="--d: 160ms">Welcome to</p>
+      <h1 class="name" id="name" aria-label="Welcome to Thiruvarppu Sree Krishna Temple"><span class="word">Thiruvarppu</span> <span class="word accent">Sree Krishna</span> <span class="word">Temple</span></h1>
+      <div class="fest fx" style="--d: 1050ms">
+        <p class="fest-name"><span lang="ml">ഗാനസഭ</span> Ganasabha 2027</p>
+        <p class="fest-when"><b>15 to 24 April</b> · <b>6 am to 9 pm</b> daily</p>
+        <p class="fest-count" id="count" aria-live="off"></p>
+      </div>
+      <div class="actions fx" style="--d: 1300ms">
+        <a class="join" href="#book">Book your turn</a>
+        <button class="offer" id="offer" type="button">Offer betel leaves <span class="ml" lang="ml">വെറ്റില</span></button>
+      </div>
+    </div>
+  </header>
+
+  <section class="panel wrap" id="programme" aria-labelledby="programme-h">
+    <div class="col card reveal">
+      <p class="label" lang="ml">ഗാനസഭ</p>
+      <h2 id="programme-h">Ganasabha 2027</h2>
+      <p class="big">Ten days of music at the temple during the Medam utsavam. Singers and musicians take turns on the temple stage, morning and evening.</p>
+      <dl class="facts">
+        <div><dt>15&ndash;24 Apr</dt><dd>2027, during the utsavam</dd></div>
+        <div><dt>6 am&ndash;9 pm</dt><dd>every day, with a break at midday</dd></div>
+        <div><dt>30 min</dt><dd>for each turn</dd></div>
+      </dl>
+      <div class="meter">
+        <p class="meter-top"><b id="free-count">0</b> of <span id="all-count">220</span> turns are still free</p>
+        <div class="meter-bar"><span id="meter-fill"></span></div>
+      </div>
+      <ol class="day">
+        <li><span class="t">6:00 am to 12 noon</span><span class="what"><b>Morning session</b>Twelve turns, back to back, in the order they were booked.</span></li>
+        <li><span class="t">12 noon to 4:00 pm</span><span class="what"><b>Break</b>No turns on the stage.</span></li>
+        <li><span class="t">4:00 pm to 9:00 pm</span><span class="what"><b>Evening session</b>Ten turns. The last one starts at 8:30 pm.</span></li>
+      </ol>
+      <a class="btn glow" href="#book">Book your turn</a>
+      <p class="sample">These dates, times and bookings are a test for now. The confirmed programme will replace them.</p>
+    </div>
+  </section>
+
+  <section class="panel wrap" id="book" aria-labelledby="book-h">
+    <div class="col card reveal">
+      <p class="label" lang="ml">ഊഴം ബുക്ക് ചെയ്യാം</p>
+      <h2 id="book-h">Book your turn</h2>
+      <p class="big">Singers and musicians of any age can take part, alone or with accompanists. Tell us who you are and you get your date and time straight away. Nobody has to approve it.</p>
+      <form class="form" id="book-form" novalidate>
+        <label class="fld">
+          <span class="fld-name">Your name</span>
+          <input type="text" id="f-name" name="name" autocomplete="name" maxlength="40" placeholder="Your name" required>
+        </label>
+        <label class="fld">
+          <span class="fld-name">Your mobile number</span>
+          <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="16" placeholder="98470 12345" required>
+          <small class="fld-help">Only the person in charge sees it, to reach you about your turn.</small>
+        </label>
+        <fieldset class="fld">
+          <legend class="fld-name">What do you perform?</legend>
+          <div class="chips" id="f-art">
+            <label><input type="radio" name="art" value="Vocal"><span>Vocal</span></label>
+            <label><input type="radio" name="art" value="Violin"><span>Violin</span></label>
+            <label><input type="radio" name="art" value="Mridangam"><span>Mridangam</span></label>
+            <label><input type="radio" name="art" value="Veena"><span>Veena</span></label>
+            <label><input type="radio" name="art" value="Flute"><span>Flute</span></label>
+            <label><input type="radio" name="art" value="Nadaswaram"><span>Nadaswaram</span></label>
+            <label><input type="radio" name="art" value="Keyboard"><span>Keyboard</span></label>
+            <label><input type="radio" name="art" value="Bhajan group"><span>Bhajan group</span></label>
+            <label><input type="radio" name="art" value="Other"><span>Other</span></label>
+          </div>
+        </fieldset>
+        <label class="fld">
+          <span class="fld-name">What would you like to present? <i>Optional</i></span>
+          <input type="text" id="f-piece" name="piece" maxlength="60" placeholder="For example, a keerthanam in Mohanam">
+        </label>
+        <label class="fld">
+          <span class="fld-name">Which day suits you?</span>
+          <select id="f-day" name="day"><option value="any">Any day: the earliest free turn</option></select>
+        </label>
+        <p class="picked" id="picked" hidden></p>
+        <p class="form-error" id="form-error" role="alert"></p>
+        <button class="btn glow" type="submit" id="book-btn">Get my time</button>
+        <p class="test-note" id="test-note">This is a test. Your booking stays on this phone, and nobody else sees it yet.</p>
+      </form>
+      <div class="pass" id="pass" hidden aria-live="polite"></div>
+      <div class="rule">
+        <p><b>First come, first served.</b> Turns go in the order they were booked.</p>
+        <p><b>Not there when your turn comes?</b> It moves to the end of that day’s list. If you still haven’t checked in by then, it’s cancelled automatically and the time goes to the next person.</p>
+      </div>
+      <p>Questions? <button class="linkish" type="button" data-call>Call the person in charge</button></p>
+    </div>
+  </section>
+
+  <section class="panel wrap" id="times" aria-labelledby="times-h">
+    <div class="col card reveal">
+      <p class="label" lang="ml">സമയക്രമം</p>
+      <h2 id="times-h">Who’s on when</h2>
+      <p class="big">Every turn, day by day. Not happy with your time? Pick any free one and your turn moves there.</p>
+      <div class="day-tabs" id="day-tabs" role="tablist" aria-label="Festival days"></div>
+      <div class="day-bar">
+        <p class="day-sum" id="day-sum"></p>
+        <label class="toggle"><input type="checkbox" id="free-only"> Free times only</label>
+      </div>
+      <table class="slots" id="slots">
+        <thead><tr><th scope="col">Time</th><th scope="col">Who</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="sample">The other names here are made-up test bookings.</p>
+    </div>
+  </section>
+
+  <section class="panel wrap" id="facts" aria-labelledby="facts-h">
+    <div class="col card reveal">
+      <p class="label" lang="ml">തിരുവാർപ്പ്</p>
+      <h2 id="facts-h">Fun facts about Thiruvarppu</h2>
+      <table class="fun">
+        <tbody>
+          <tr style="--r: 0"><th scope="row"><small>01</small>Open at 2 am</th><td>The Lord is woken at 2 am and the doors are open by 2:30, earlier than almost any temple in India.</td></tr>
+          <tr style="--r: 1"><th scope="row"><small>02</small>The hungry Krishna</th><td>He is worshipped as he was just after slaying Kamsa: tired, angry and <b>very hungry</b>. Everything here is arranged so he never waits for food.</td></tr>
+          <tr style="--r: 2"><th scope="row"><small>03</small>Head first</th><td>After his bath only his head is dried. The Usha payasam is offered, and only then is the rest of the idol dried and dressed.</td></tr>
+          <tr style="--r: 3"><th scope="row"><small>04</small>An axe with the key</th><td>The priest may carry an axe, so a jammed door can be broken open rather than make the Lord wait. It is symbolic and almost never used.</td></tr>
+          <tr style="--r: 4"><th scope="row"><small>05</small>Open in an eclipse</th><td>Most temples close during an eclipse. Here the rituals go on, because legend says his waist ornament once slipped when the doors were shut.</td></tr>
+          <tr style="--r: 5"><th scope="row"><small>06</small>Booked until 2034</th><td>Only one devotee can sponsor the Usha payasam each day, and in 2025 the bookings already ran to <b>2034</b>.</td></tr>
+          <tr style="--r: 6"><th scope="row"><small>07</small>Found in the water</th><td>Tradition says the idol was worshipped by the Pandavas, set adrift, and later recovered and installed here by Vilwamangalam Swamiyar or Padmapadacharya, a disciple of Adi Shankara.</td></tr>
+          <tr style="--r: 7"><th scope="row"><small>08</small>Ten days in Medam</th><td>The festival begins on Vishu, when the flag goes up the golden flagstaff. Pallivetta brings the elephant race, and the Aarattu holy bath closes it on day 10.</td></tr>
+          <tr style="--r: 8"><th scope="row"><small>09</small>Payasam, many ways</th><td>Besides Usha payasam, devotees offer palpayasam, neypayasam, kadum payasam, vella nivedyam, appam, niramala and muzhukkappu.</td></tr>
+          <tr style="--r: 9"><th scope="row"><small>10</small>By the river</th><td>It stands on a branch of the Meenachil river, 7.4 km from Kottayam, and is run by the Travancore Devaswom Board.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel wrap" id="timings" aria-labelledby="timings-h">
+    <div class="col card reveal">
+      <p class="label" lang="ml">നിത്യപൂജ</p>
+      <h2 id="timings-h">A day that starts at 2 am</h2>
+      <ol class="day">
+        <li><span class="t">2:00 am</span><span class="what"><b>Palliyunarthal, and the nada opens</b>The Lord is woken. The chief priest says the doors are open by 2:30 am.</span></li>
+        <li><span class="t">About 3 am</span><span class="what"><b>Abhishekam and Usha payasam</b>The bath is finished by 3:30 am and the payasam follows at once.</span></li>
+        <li><span class="t">Before sunrise</span><span class="what"><b>Usha pooja</b>About an hour before the sun comes up.</span></li>
+        <li><span class="t">Morning</span><span class="what"><b>Pantheeradi pooja</b>Held when the sunlight touches the head of the elephant figure behind the sanctum.</span></li>
+        <li><span class="t">Sunset</span><span class="what"><b>Athazha pooja and Deeparadhana</b>The last pooja of the day.</span></li>
+        <li><span class="t">Within 1 hr 12 min of sunset</span><span class="what"><b>The nada closes</b></span></li>
+      </ol>
+      <p class="sun-today" id="sun-today">The poojas follow the sun, so their clock times change through the year.</p>
+      <p class="small">The rituals are timed by the sun, not the clock. Midday closing and evening reopening times are not listed here, so please check with the temple before you travel.</p>
+    </div>
+  </section>
+
+  <section class="panel wrap" id="visit" aria-labelledby="visit-h">
+    <div class="col card reveal">
+      <p class="label" lang="ml">എത്തിച്ചേരാൻ</p>
+      <h2 id="visit-h">Getting there</h2>
+      <p class="big">On the bank of a branch of the Meenachil river, in Thiruvarppu village, Kottayam district.</p>
+      <figure class="shot">
+        <img src="media/temple-1000.jpg" width="1000" height="750" loading="lazy" decoding="async" alt="Thiruvarppu Sree Krishna Swamy Temple, seen from outside its walls">
+        <figcaption>Thiruvarppu Sree Krishna Swamy Temple. Photo: Vis M, CC BY-SA 4.0.</figcaption>
+      </figure>
+      <dl class="facts">
+        <div><dt>7.4 km</dt><dd>from Kottayam KSRTC bus stand</dd></div>
+        <div><dt>8.3 km</dt><dd>from Kottayam railway station</dd></div>
+        <div><dt>87 km</dt><dd>from Cochin international airport</dd></div>
+      </dl>
+      <p>The temple is administered by the Travancore Devaswom Board. As in most Kerala temples, men wear a mundu and remove their shirts inside; women wear a saree, set-mundu or churidar.</p>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Thiruvarppu+Sree+Krishna+Swamy+Temple" target="_blank" rel="noopener">Open in Google Maps <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section class="finale wrap" id="finale" aria-labelledby="finale-h">
+    <div class="col">
+      <p class="ml-big" lang="ml" id="finale-h">ഹരേ കൃഷ്ണ</p>
+      <p>Your vettila has reached the Lord. See you at the Ganasabha.</p>
+    </div>
+  </section>
+</main>
+
+<button class="fab" id="fab" type="button" data-call aria-haspopup="dialog" aria-label="Call the person in charge">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+  <span>Call</span>
+</button>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-h">
+  <form class="sheet-in" method="dialog">
+    <p class="label" lang="ml">ബന്ധപ്പെടാൻ</p>
+    <h2 id="sheet-h">Person in charge</h2>
+    <p>For anything about your turn, accompanists or the programme.</p>
+    <div class="person">
+      <span class="avatar" id="pic-initial" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v1.5h16V19c0-2.8-3.6-5-8-5z"/></svg></span>
+      <div><b id="pic-name"></b><span id="pic-role"></span><span id="pic-phone"></span></div>
+    </div>
+    <a class="btn call" id="pic-call" href="#">Call now</a>
+    <p class="small" id="pic-note"></p>
+    <button class="sheet-close" value="close">Close</button>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status"><span></span><button type="button" id="undo" hidden>Undo</button></div>
+
+<footer class="foot wrap">
+  <div class="foot-in">
+    <div>
+      <h3>About this page</h3>
+      <p>An unofficial guide. It is not the temple's website and is not affiliated with the temple or the Travancore Devaswom Board. Timings follow the sun and can change, so confirm at the temple.</p>
+      <p>Facts from <a href="https://www.onmanorama.com/news/kerala/2025/05/19/this-kerala-temple-kottayam-opens-first-india-thiruvarppu.html">Onmanorama (May 2025)</a>, <a href="https://thiruvarppupanchayat.lsgkerala.gov.in/en/node/80">Thiruvarppu Grama Panchayat</a>, <a href="https://keralatemples.info/temple-details/thiruvarppu-sri-krishna-temple">Kerala Temples</a> and <a href="https://hindupedia.com/en/Thiruvarppu_Krishnan_Temple">Hindupedia</a>.</p>
+    </div>
+    <div>
+      <h3>Pictures</h3>
+      <p>Elephant carrying the deity: <a href="https://commons.wikimedia.org/wiki/File:Aarattu_procession_elephant_carrying_deity,_Kerala_,_India.jpg">Aarattu procession elephant carrying deity, Kerala, India</a> by Aexthetic, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via Wikimedia Commons. It shows an aarattu procession in Kerala, not this temple's own.</p>
+      <p>Betel leaves: cut out of photographs by <a href="https://commons.wikimedia.org/wiki/File:Betel_leaf_(In_Sinhalese_-_Bulath_Kola).jpg">Wajira</a> (CC BY-SA 4.0) and <a href="https://commons.wikimedia.org/wiki/File:(piper_betle)_Betel_leaf_at_Bandlaguda_03.JPG">Adityamadhav83</a> (CC BY-SA 3.0), and <a href="https://commons.wikimedia.org/wiki/File:Piper_betle_leaf.jpg">one in the public domain</a>, via Wikimedia Commons. Recoloured and blurred; the cut-outs are shared under CC BY-SA 4.0.</p>
+      <p>Temple photograph: <a href="https://commons.wikimedia.org/wiki/File:Thiruvarppu_Sreekrishnaswamy_Temple.jpg">Thiruvarppu Sreekrishnaswamy Temple</a> by Vis M, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via Wikimedia Commons.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (id) => document.getElementById(id);
+
+  /* ---------- the name, letter by letter ---------- */
+  let ci = 0;
+  $('name').querySelectorAll('.word').forEach((w) => {
+    const txt = w.textContent;
+    w.textContent = '';
+    w.setAttribute('aria-hidden', 'true');
+    for (const c of txt) {
+      const s = document.createElement('span');
+      s.className = 'ch';
+      s.textContent = c === ' ' ? ' ' : c;   // a plain space would collapse inside its inline-block
+      s.style.setProperty('--i', ci++);
+      w.appendChild(s);
+    }
+    ci++;
+  });
+
+  /* ---------- Kerala calendar and today's sun in Kottayam ---------- */
+  const LAT = 9.585, LON = 76.49;
+  const MONTHS = [['Makaram', 115], ['Kumbham', 213], ['Meenam', 315], ['Medam', 414], ['Edavam', 515], ['Mithunam', 615],
+    ['Karkidakam', 717], ['Chingam', 817], ['Kanni', 917], ['Thulam', 1018], ['Vrischikam', 1117], ['Dhanu', 1216]];
+  const istParts = (d) => {
+    const o = {};
+    for (const p of new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(d)) o[p.type] = p.value;
+    return { y: +o.year, m: +o.month, d: +o.day, h: +o.hour % 24, mi: +o.minute };
+  };
+  const fmt = (d) => new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true }).format(d).replace(/\s?([ap])\.?m\.?/i, (m, a) => ` ${a.toLowerCase()}m`);
+  // sunrise and sunset (standard solar equations, as used by SunCalc)
+  function sun(y, m, d) {
+    const rad = Math.PI / 180, dayMs = 864e5, J1970 = 2440588, J2000 = 2451545;
+    const date = Date.UTC(y, m - 1, d, 6, 30); // noon in India
+    const days = date / dayMs - 0.5 + J1970 - J2000;
+    const lw = -LON * rad, phi = LAT * rad;
+    const n = Math.round(days - 0.0009 - lw / (2 * Math.PI));
+    const ds = 0.0009 + lw / (2 * Math.PI) + n;
+    const M = rad * (357.5291 + 0.98560028 * ds);
+    const C = rad * (1.9148 * Math.sin(M) + 0.02 * Math.sin(2 * M) + 0.0003 * Math.sin(3 * M));
+    const L = M + C + rad * 102.9372 + Math.PI;
+    const dec = Math.asin(Math.sin(L) * Math.sin(rad * 23.4397));
+    const transit = J2000 + ds + 0.0053 * Math.sin(M) - 0.0069 * Math.sin(2 * L);
+    const w = Math.acos((Math.sin(rad * -0.833) - Math.sin(phi) * Math.sin(dec)) / (Math.cos(phi) * Math.cos(dec)));
+    const set = J2000 + 0.0009 + (w + lw) / (2 * Math.PI) + n + 0.0053 * Math.sin(M) - 0.0069 * Math.sin(2 * L);
+    const rise = transit - (set - transit);
+    const toDate = (j) => new Date((j + 0.5 - J1970) * dayMs);
+    return { rise: toDate(rise), set: toDate(set) };
+  }
+  function updateDay() {
+    let p;
+    try { p = istParts(new Date()); } catch (e) { return; }
+    const md = p.m * 100 + p.d;
+    let month = 'Dhanu';
+    for (const [name, start] of MONTHS) if (md >= start) month = name;
+    const me = md >= 817 ? p.y - 824 : p.y - 825;
+    const s = sun(p.y, p.m, p.d);
+    const close = new Date(s.set.getTime() + 72 * 60000);
+    if ($('today')) $('today').innerHTML = `<span>Kollavarsham ${me} · ${month}</span><span>Kottayam: sunrise <b>${fmt(s.rise)}</b> · sunset <b>${fmt(s.set)}</b></span>`;
+    $('sun-today').innerHTML = `Today in Kottayam the sun sets at <b>${fmt(s.set)}</b>, so the Athazha pooja is around then and the nada closes by about <b>${fmt(close)}</b>.`;
+  }
+  updateDay();
+  setInterval(updateDay, 10 * 60000);
+
+  /* ---------- the photo: where it sits on screen ----------
+     Everything below works in the photo's own pixels (2244 x 2808), so the leaves land on the idol
+     whatever the screen. On phones the photo fills the screen around the idol; on wide screens it
+     stands at the right, full height. Scrolling eases it in toward the idol. */
+  const PW = 2244, PH = 2808;
+  const IDOL = { x: 1180, y: 880 };           // the deity's face and chest in the photo
+  const MASK = [540, 2060, 1760, 2808];       // the area people-mask.png covers
+  const ZOOM = 0.12;
+  const photo = $('photo'), finale = $('finale');
+  const wideQ = matchMedia('(min-aspect-ratio: 1/1)');
+  let vw = 0, vh = 0, tallest = 0, lastW = 0, base = { x: 0, y: 0, s: 1 }, R = { x: 0, y: 0, s: 1 };
+  let zoomTarget = 0, zoomShown = 0, zoomDrawn = -1;
+  function layout() {
+    vw = innerWidth; vh = innerHeight;
+    // Phones change height as the address bar slides away. Size the photo to the tallest height seen
+    // at this width, so it never jumps while you scroll; the bar just covers a strip of it.
+    if (vw !== lastW) { lastW = vw; tallest = 0; }
+    tallest = Math.max(tallest, vh);
+    let s, x, y;
+    if (wideQ.matches) {
+      s = vh / PH; x = vw - PW * s; y = 0;
+    } else {
+      s = Math.max(vw / PW, tallest / PH);
+      x = Math.min(0, Math.max(vw - PW * s, vw * 0.5 - IDOL.x * s));
+      y = Math.min(0, Math.max(tallest - PH * s, tallest * 0.33 - IDOL.y * s));
+    }
+    base = { x, y, s };
+    Object.assign(photo.style, { left: `${x}px`, top: `${y}px`, width: `${PW * s}px`, height: `${PH * s}px`, objectFit: 'fill' });
+    zoomDrawn = -1;
+  }
+  function applyZoom(t) {
+    const z = 1 + ZOOM * t;
+    const ax = base.x + IDOL.x * base.s, ay = base.y + IDOL.y * base.s;
+    R = { x: ax - (ax - base.x) * z, y: ay - (ay - base.y) * z, s: base.s * z };
+    photo.style.transform = `translate3d(${(R.x - base.x).toFixed(2)}px, ${(R.y - base.y).toFixed(2)}px, 0) scale(${z.toFixed(5)})`;
+  }
+  const readScroll = () => {
+    const end = Math.max(1, finale.offsetTop + finale.offsetHeight - vh);
+    zoomTarget = reduce ? 0 : Math.min(1, Math.max(0, scrollY / end));
+  };
+  const showPhoto = () => photo.classList.add('ready');
+  if (photo.complete && photo.naturalWidth) showPhoto(); else { photo.addEventListener('load', showPhoto); photo.addEventListener('error', showPhoto); }
+
+  /* ---------- betel leaves, thrown from where you stand ----------
+     A simple camera: you hold the phone at eye height, about 9 m from the elephant, with a long lens
+     (that's why the background is soft in the photo). Leaves live in metres in front of you and are
+     projected into the photo: X right, Y up, Z away from you. */
+  const F = 5540, CX = 1122, CY = 1950;      // focal length and eye level, in photo pixels
+  const G = 9.8;
+  const Z_HIT = 8.6;                          // the front of the idol's frame
+  const Z_FOCUS = 9;                          // the photo is focused on the elephant
+  const Z_PEOPLE = 3.4;                       // leaves further than this pass behind the two nearest people
+  const GROUND = -1.6;
+  const IX = (IDOL.x - CX) * Z_HIT / F, IY = (CY - IDOL.y) * Z_HIT / F;
+  const FLY_DRAG = 0.012, FALL_DRAG = 6.5;    // quadratic drag: a lone leaf falls at about 1.2 m/s
+  const SHEET = { cw: 194, ch: 252, leafH: 200, blur: [0, 0.02, 0.045, 0.08] };   // media/leaves.webp
+  const BACK = 2;                             // the sheet's row for a leaf's paler underside
+
+  const cv = $('leaves'), ctx = cv.getContext('2d');
+  const sheet = new Image(), shade = document.createElement('canvas'), people = new Image();
+  let sheetReady = false, dpr = 1, leaves = [], raf = 0, last = 0, painted = false;
+  sheet.decoding = 'async';
+  sheet.onload = () => {
+    // a black copy of every leaf, laid over it to darken a leaf that's turned away from the light
+    shade.width = sheet.naturalWidth; shade.height = sheet.naturalHeight;
+    const s = shade.getContext('2d');
+    s.drawImage(sheet, 0, 0);
+    s.globalCompositeOperation = 'source-in';
+    s.fillStyle = '#000'; s.fillRect(0, 0, shade.width, shade.height);
+    sheetReady = true;
+  };
+  sheet.src = 'media/leaves.webp';
+  people.src = 'media/people-mask.png';
+
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;   // roughly -1..1, mostly near 0
+
+  function fit() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.max(1, Math.round(vw * dpr));
+    cv.height = Math.max(1, Math.round(vh * dpr));
+    painted = true;   // resizing cleared it; paint again below
+  }
+
+  // A handful, thrown hard from shoulder height just below your phone, aimed at the idol. A quick, flat
+  // throw: a slow lob would rise far above the idol on screen before dropping onto it.
+  function toss(count, across = 0.5) {
+    if (reduce || !sheetReady || leaves.length > 280) return;
+    const hx = (across - 0.5) * 0.5, hy = -0.32, hz = 1.4;
+    for (let i = 0; i < count; i++) {
+      const tx = IX + Math.max(-0.45, Math.min(0.45, gauss() * 0.34));
+      const ty = IY + Math.max(-0.45, Math.min(0.4, gauss() * 0.32));
+      const T = rnd(0.58, 0.76);
+      const x = hx + rnd(-0.1, 0.1), y = hy + rnd(-0.08, 0.08), z = hz + rnd(-0.12, 0.12);   // a big bunch, not a single leaf
+      const tumbler = Math.random() < 0.35;
+      leaves.push({
+        x, y, z,
+        vx: (tx - x) / T, vy: (ty - y + 0.5 * G * T * T) / T, vz: ((Z_HIT - z) / T) * 1.02,
+        age: -Math.random() * 0.05, mode: 'fly', drag: FLY_DRAG,
+        // about one in five slips out of the bunch early and flutters down short of the elephant
+        sep: Math.random() < 0.2 ? rnd(0.2, 0.5) : Infinity,
+        zHit: Z_HIT + rnd(-0.2, 0.1),
+        L: rnd(0.14, 0.18), tex: Math.random() < 0.62 ? 0 : 1,
+        roll: rnd(0, 6.283), vroll: rnd(-6, 6), flip: rnd(0, 6.283), vflip: rnd(7, 15) * (Math.random() < 0.5 ? -1 : 1),
+        pitch: rnd(0, 6.283), vpitch: rnd(3, 7),
+        tumbler, ph: rnd(0, 6.283), w: rnd(2.2, 3.6), A: 0, Amax: tumbler ? rnd(0.04, 0.1) : rnd(0.12, 0.3), fallAge: 0,
+        roll0: rnd(-0.6, 0.6), flip0: rnd(-0.5, 0.5), px: NaN, py: NaN,
+      });
+    }
+    kick();
+  }
+
+  function startFall(p, bounced) {
+    p.mode = 'fall';
+    p.fallAge = 0;
+    p.roll0 = p.roll; p.flip0 = p.flip;
+    if (bounced) {
+      // it struck the frame: most of its speed is gone, and it drops away from it
+      p.vz = -rnd(0.05, 0.35); p.vx = p.vx * 0.12 + rnd(-0.3, 0.3); p.vy = rnd(-0.2, 0.5);
+      p.drag = FALL_DRAG;
+    }
+  }
+
+  function step(dt) {
+    for (let i = leaves.length - 1; i >= 0; i--) {
+      const p = leaves[i];
+      p.age += dt;
+      if (p.age < 0) continue;
+      if (p.mode === 'fly' && p.age >= p.sep) startFall(p, false);
+      if (p.mode === 'fall' && p.drag < FALL_DRAG) p.drag = Math.min(FALL_DRAG, p.drag + FALL_DRAG * dt / 0.45);
+      const sp = Math.hypot(p.vx, p.vy, p.vz);
+      p.vx -= p.drag * sp * p.vx * dt;
+      p.vy -= (G + p.drag * sp * p.vy) * dt;
+      p.vz -= p.drag * sp * p.vz * dt;
+      p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt;
+      if (p.mode === 'fly') {
+        p.roll += p.vroll * dt; p.flip += p.vflip * dt; p.pitch += p.vpitch * dt;
+        if (p.z >= p.zHit) { p.z = p.zHit; startFall(p, true); }
+      } else {
+        p.fallAge += dt;
+        p.ph += p.w * dt;
+        p.A = p.Amax * Math.min(1, p.fallAge / 0.7);
+        const settle = Math.min(1, p.fallAge / 0.5);
+        if (p.tumbler) {
+          p.flip += p.vflip * 0.45 * dt; p.roll += p.vroll * 0.3 * dt;
+        } else {
+          // the falling-leaf swing: it tilts one way, glides, tilts back
+          p.flip += ((p.flip0 + 0.9 * Math.sin(p.ph)) - p.flip) * settle * Math.min(1, dt * 6);
+          p.roll += ((p.roll0 + 0.65 * Math.cos(p.ph)) - p.roll) * settle * Math.min(1, dt * 6);
+        }
+        p.pitch += (0.35 * Math.sin(p.ph * 0.7) - p.pitch) * Math.min(1, dt * 3);
+      }
+      if (p.y < GROUND || p.age > 12) leaves.splice(i, 1);
+    }
+  }
+
+  function project(p) {
+    const ox = p.mode === 'fall' ? p.A * Math.sin(p.ph) : 0;
+    const oy = p.mode === 'fall' ? -p.A * 0.32 * Math.sin(p.ph) ** 2 : 0;
+    const z = Math.max(0.4, p.z);
+    return [R.x + (CX + F * (p.x + ox) / z) * R.s, R.y + (CY - F * (p.y + oy) / z) * R.s, F * p.L / z * R.s];
+  }
+
+  function drawLeaf(p) {
+    const [sx, sy, len] = project(p);
+    if (sy - len > vh + 40) { if (p.mode === 'fall') p.age = 99; return; }   // dropped out of sight
+    if (sy + len < -40 || sx + len < -40 || sx - len > vw + 40) { p.px = sx; p.py = sy; return; }
+    const cf = Math.cos(p.flip), cp = Math.cos(p.pitch);
+    const row = cf >= 0 ? p.tex : BACK;
+    // focus blur grows the further the leaf is from the elephant, as a share of its own size
+    const want = 0.097 * Math.abs(1 - p.z / Z_FOCUS);
+    let col = 0;
+    for (let b = 1; b < SHEET.blur.length; b++) if (Math.abs(SHEET.blur[b] - want) < Math.abs(SHEET.blur[col] - want)) col = b;
+    const k = len / SHEET.leafH;
+    const kx = Math.max(0.07, Math.abs(cf)) * k, ky = (0.45 + 0.55 * Math.abs(cp)) * k;
+    const srcX = col * SHEET.cw, srcY = row * SHEET.ch, hw = SHEET.cw / 2, hh = SHEET.ch / 2;
+    const facing = Math.abs(cf) * (0.6 + 0.4 * Math.abs(cp));
+
+    // motion blur: when it moves far in one frame, smear it along the way it came
+    const dx = sx - p.px, dy = sy - p.py, moved = Math.hypot(dx, dy);
+    if (moved > 9 && moved < 400) {
+      for (const [f, a] of [[0.66, 0.16], [0.33, 0.3]]) {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.translate(sx - dx * f, sy - dy * f); ctx.rotate(p.roll); ctx.scale(kx, ky);
+        ctx.globalAlpha = a;
+        ctx.drawImage(sheet, srcX, srcY, SHEET.cw, SHEET.ch, -hw, -hh, SHEET.cw, SHEET.ch);
+      }
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.translate(sx, sy); ctx.rotate(p.roll); ctx.scale(kx, ky);
+    ctx.globalAlpha = 1;
+    ctx.drawImage(sheet, srcX, srcY, SHEET.cw, SHEET.ch, -hw, -hh, SHEET.cw, SHEET.ch);
+    // turned edge-on to the light it darkens; face-on, the glossy top catches the sky for an instant
+    const dark = 0.5 * (1 - facing);
+    if (dark > 0.02) { ctx.globalAlpha = dark; ctx.drawImage(shade, srcX, srcY, SHEET.cw, SHEET.ch, -hw, -hh, SHEET.cw, SHEET.ch); }
+    if (row === 0 && col < 2 && facing > 0.93) {
+      ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = (facing - 0.93) * 2.4;
+      ctx.drawImage(sheet, srcX, srcY, SHEET.cw, SHEET.ch, -hw, -hh, SHEET.cw, SHEET.ch);
+      ctx.globalCompositeOperation = 'source-over';
+    }
+    ctx.globalAlpha = 1;
+    p.px = sx; p.py = sy;
+  }
+
+  function render() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    painted = false;
+    if (!leaves.length || !sheetReady) return;
+    leaves.sort((a, b) => b.z - a.z);
+    let i = 0;
+    for (; i < leaves.length && leaves[i].z > Z_PEOPLE; i++) if (leaves[i].age >= 0) drawLeaf(leaves[i]);
+    // the two people nearest you stand in front of the far leaves: rub those leaves out where they are
+    if (i > 0 && people.complete && people.naturalWidth) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.drawImage(people, R.x + MASK[0] * R.s, R.y + MASK[1] * R.s, (MASK[2] - MASK[0]) * R.s, (MASK[3] - MASK[1]) * R.s);
+      ctx.globalCompositeOperation = 'source-over';
+    }
+    for (; i < leaves.length; i++) if (leaves[i].age >= 0) drawLeaf(leaves[i]);
+    painted = true;
+  }
+
+  /* ---------- one loop, running only while something moves ---------- */
+  function frame(now) {
+    raf = 0;
+    const dt = Math.min(1 / 30, last ? (now - last) / 1000 : 1 / 60);
+    last = now;
+    zoomShown += (zoomTarget - zoomShown) * (reduce ? 1 : Math.min(1, dt * 8));
+    if (Math.abs(zoomTarget - zoomShown) < 0.0004) zoomShown = zoomTarget;
+    if (zoomShown !== zoomDrawn) { applyZoom(zoomShown); zoomDrawn = zoomShown; }
+    step(dt);
+    if (leaves.length || painted) render();
+    if (leaves.length || zoomShown !== zoomTarget) kick(); else last = 0;
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+
+  /* ---------- glints on the gold, and flowers drifting down ----------
+     GOLD holds the photo's brightest warm highlights (photo pixels), found by scanning the picture, so a
+     glint always lands on real brass or gold. Petals are jasmine, marigold and thechi; near ones are big,
+     quick and out of focus, far ones small, slow and a little hazy, like the photo's own depth. */
+  const GOLD = '1354,882 1216,936 1336,1002 1120,1074 1198,1122 1246,1176 1204,1236 1522,1320 978,1678 954,1774 1084,852 1030,1014 904,1020 1102,1020 928,1068 1096,1152 1138,1182 1354,1266 1000,1356 1122,1414 1368,1420 1362,1702 1104,1774 996,1822 1236,1978 1224,2152 886,822 1282,876 1072,906 898,984 1336,1038 1456,1122 862,1356 918,1468 1458,1474 1212,1576 1302,1618 1062,1660 1332,1684 1032,1690 1152,1762 1314,1810 1224,2056 1266,2068 1068,2080 1468,894 1228,1086 898,1110 1192,1344 930,1414 972,1564 1338,1588 1062,1594 1404,1654 1254,1708 960,1732 1032,2002 1068,2020 1254,2104 1212,2188'
+    .split(' ').map((p) => p.split(',').map(Number));
+  const PETALS = [
+    { w: 0.9, h: 2.2, c: [255, 250, 238], s: [206, 196, 172], p: 0.45 },   // jasmine: white, long
+    { w: 1.5, h: 1.5, c: [247, 168, 32], s: [190, 100, 12], p: 0.4 },      // marigold: orange-gold, round
+    { w: 1.1, h: 1.2, c: [216, 46, 40], s: [136, 20, 24], p: 0.15 },       // thechi: small and red
+  ];
+  const fx = $('fx'), fxc = fx.getContext('2d'), sunEl = document.querySelector('.sun');
+  const petals = [], glints = [];
+  let fxW = 0, fxH = 0, fxDpr = 1, fxRaf = 0, fxLast = 0, fxFilled = false;
+  function fxSize() {
+    fxDpr = Math.min(2, devicePixelRatio || 1);
+    fxW = innerWidth; fxH = innerHeight;
+    fx.width = Math.round(fxW * fxDpr); fx.height = Math.round(fxH * fxDpr);
+    if (sunEl) { sunEl.style.setProperty('--sx', `${Math.round(base.x + IDOL.x * base.s)}px`); sunEl.style.setProperty('--sy', `${Math.round(base.y + IDOL.y * base.s)}px`); }
+  }
+  function newPetal(fromTop) {
+    const r = Math.random(), k = r < PETALS[0].p ? PETALS[0] : r < PETALS[0].p + PETALS[1].p ? PETALS[1] : PETALS[2];
+    const z = Math.random() ** 1.7;                   // 0 far .. 1 near; most are far
+    return {
+      k, z, size: 7 + z * 20,
+      x: Math.random() * fxW, y: fromTop ? -24 - Math.random() * fxH * 0.25 : Math.random() * fxH,
+      vy: 14 + z * 66 + Math.random() * 10, sway: 8 + Math.random() * 22, ph: Math.random() * 6.28, fq: 0.5 + Math.random() * 0.8,
+      spin: Math.random() * 6.28, vs: (Math.random() < 0.5 ? -1 : 1) * (1.2 + Math.random() * 2.4),
+      rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 1.6,
+    };
+  }
+  function drawPetal(p, t) {
+    const flip = Math.cos(p.spin);                    // turning over in the air
+    const w = Math.max(0.6, p.size * p.k.w * 0.5 * (0.25 + 0.75 * Math.abs(flip))), h = Math.max(0.6, p.size * p.k.h * 0.5);
+    const lit = flip > 0 ? 1 : 0.7;                   // the underside is in shade
+    const mix = (m) => p.k.c.map((v, i) => Math.round(v * m + p.k.s[i] * (1 - m))).join(',');
+    const a = (0.95 - p.z * 0.3) * (p.z < 0.12 ? 0.75 : 1);
+    const soft = 0.3 + p.z * 0.65;                    // near ones are out of focus
+    const blob = (ox, oy, sc, rgb, alpha) => {
+      const gr = fxc.createRadialGradient(ox, oy, 0, ox, oy, sc);
+      gr.addColorStop(0, `rgba(${rgb},${alpha})`);
+      gr.addColorStop(Math.max(0.05, 1 - soft), `rgba(${rgb},${alpha})`);
+      gr.addColorStop(1, `rgba(${rgb},0)`);
+      fxc.fillStyle = gr; fxc.beginPath(); fxc.arc(ox, oy, sc, 0, 6.2832); fxc.fill();
+    };
+    fxc.save();
+    fxc.translate(p.x + Math.sin(t * p.fq + p.ph) * p.sway, p.y);
+    fxc.rotate(p.rot); fxc.scale(w, h);
+    blob(0, 0, 1, mix(lit * 0.55), a);                // the body, in its own shade, so it shows against bright garlands
+    blob(-0.22, -0.2, 0.68, mix(lit), a);             // the side catching the light
+    fxc.restore();
+  }
+  function drawGlint(gl) {
+    const k = Math.sin(Math.PI * Math.min(1, gl.t / gl.life));   // swells, then fades
+    const x = R.x + gl.gx * R.s, y = R.y + gl.gy * R.s;
+    if (k <= 0 || x < -30 || y < -30 || x > fxW + 30 || y > fxH + 30) return;
+    const L = (9 + 14 * gl.size) * k * Math.min(1.6, Math.max(0.7, R.s / 0.3));
+    fxc.save(); fxc.translate(x, y); fxc.globalCompositeOperation = 'lighter';
+    const dot = (rx, ry, alpha) => {
+      fxc.save(); fxc.scale(rx, ry);
+      const gr = fxc.createRadialGradient(0, 0, 0, 0, 0, 1);
+      gr.addColorStop(0, `rgba(255,247,222,${alpha})`); gr.addColorStop(1, 'rgba(255,214,140,0)');
+      fxc.fillStyle = gr; fxc.beginPath(); fxc.arc(0, 0, 1, 0, 6.2832); fxc.fill(); fxc.restore();
+    };
+    dot(L * 0.42, L * 0.42, 0.75 * k);                // the hot spot
+    dot(L, L * 0.07, 0.45 * k);                       // soft streaks, like light on polished brass through a lens
+    dot(L * 0.07, L * 0.75, 0.35 * k);
+    fxc.restore();
+  }
+  function fxFrame(now) {
+    fxRaf = 0;
+    if (reduce || document.hidden) { fxLast = 0; return; }
+    if (fxLast && now - fxLast < 30) { fxRaf = requestAnimationFrame(fxFrame); return; }   // ~30 frames a second is plenty
+    const dt = fxLast ? Math.min(0.05, (now - fxLast) / 1000) : 0.016, t = now / 1000;
+    fxLast = now;
+    const want = Math.min(32, Math.max(14, Math.round((fxW * fxH) / 15000)));
+    if (!fxFilled) { fxFilled = true; while (petals.length < want) petals.push(newPetal(false)); }
+    while (petals.length < want) petals.push(newPetal(true));
+    if (glints.length < 3 && Math.random() < dt * 2.4) { const [gx, gy] = GOLD[(Math.random() * GOLD.length) | 0]; glints.push({ gx, gy, t: 0, life: 0.45 + Math.random() * 0.5, size: Math.random() }); }
+    fxc.setTransform(fxDpr, 0, 0, fxDpr, 0, 0);
+    fxc.clearRect(0, 0, fxW, fxH);
+    for (let i = glints.length - 1; i >= 0; i--) { const gl = glints[i]; gl.t += dt; if (gl.t >= gl.life) glints.splice(i, 1); else drawGlint(gl); }
+    for (let i = petals.length - 1; i >= 0; i--) {
+      const p = petals[i];
+      p.y += p.vy * dt; p.spin += p.vs * dt; p.rot += p.vr * dt;
+      if (p.y > fxH + 30) petals.splice(i, 1);
+    }
+    petals.sort((a, b) => a.z - b.z);                 // far ones first, so near ones pass in front
+    for (const p of petals) drawPetal(p, t);
+    fxRaf = requestAnimationFrame(fxFrame);
+  }
+  function fxKick() { if (!fxRaf && !reduce) fxRaf = requestAnimationFrame(fxFrame); }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) fxKick(); });
+
+  // throw when you press the button (tapping the photo itself throws nothing: the user asked for that)
+  // two handfuls, one from each hand
+  const twoHands = (n) => { toss(n, 0.42); setTimeout(() => toss(n, 0.58), 260); };
+  $('offer').addEventListener('click', (e) => { e.stopPropagation(); twoHands(vw < 760 ? 30 : 38); });
+  // and once by itself, after the name has settled; and again when you reach the end
+  if (!reduce) setTimeout(() => toss(vw < 760 ? 34 : 42, 0.55), 1700);
+  if ('IntersectionObserver' in window) {
+    let seen = false;
+    new IntersectionObserver(([en]) => {
+      if (en.isIntersecting && !seen) { seen = true; twoHands(vw < 760 ? 34 : 42); }
+      if (!en.isIntersecting) seen = false;
+    }, { threshold: 0.6 }).observe(finale);
+  }
+
+  /* ---------- Ganasabha: book a turn ----------
+     A test for now: the other bookings are made up, and yours is kept on this phone only. The real app
+     will keep everyone's bookings in one place, so the first person to book a time gets it. */
+
+  // The person in charge. Put in the real name and phone number, with the country code, e.g. '+91 98470 00000'.
+  const IN_CHARGE = { name: '', role: 'Ganasabha coordinator', phone: '+91 85909 24169' };
+
+  const FEST = { y: 2027, m: 4, d: 15, days: 10 };
+  const TURN = 30;                                             // minutes for each turn
+  const SESSIONS = [[6 * 60, 12 * 60], [16 * 60, 21 * 60]];    // 6 am to noon, 4 pm to 9 pm
+  const TIMES = [];
+  for (const [a, b] of SESSIONS) for (let t = a; t + TURN <= b; t += TURN) TIMES.push(t);
+  const BREAK_AT = TIMES.indexOf(SESSIONS[1][0]);
+  const IST = 330;                                             // India is 5 h 30 min ahead of UTC
+  const KEY = 'ganasabha-2027-test-booking';
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const pad = (n) => String(n).padStart(2, '0');
+  const dayParts = (i, o) => {
+    const out = {};
+    for (const p of new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', ...o }).formatToParts(new Date(Date.UTC(FEST.y, FEST.m - 1, FEST.d + i)))) out[p.type] = p.value;
+    return out;
+  };
+  const longDay = (i) => { const p = dayParts(i, { weekday: 'long', day: 'numeric', month: 'long' }); return `${p.weekday} ${p.day} ${p.month}`; };
+  const shortDay = (i) => { const p = dayParts(i, { weekday: 'short', day: 'numeric', month: 'short' }); return `${p.weekday} ${p.day} ${p.month}`; };
+  const clock = (min) => {
+    const h = Math.floor(min / 60), m = min % 60;
+    if (h === 12 && m === 0) return { t: '12 noon', ap: '' };
+    return { t: `${(h + 11) % 12 + 1}:${pad(m)}`, ap: h < 12 ? 'am' : 'pm' };
+  };
+  const at = (min) => { const c = clock(min); return c.ap ? `${c.t} ${c.ap}` : c.t; };
+  // "6:00 to 6:30 am", "11:30 am to 12 noon"; the table uses a dash
+  const span = (min, sep = ' to ') => {
+    const a = clock(min), b = clock(min + TURN);
+    return a.ap === b.ap ? `${a.t}${sep}${b.t} ${b.ap}` : `${at(min)}${sep}${at(min + TURN)}`;
+  };
+  const startsAt = (day, turn) => new Date(Date.UTC(FEST.y, FEST.m - 1, FEST.d + day) + (TIMES[turn] - IST) * 60000);
+
+  // made-up bookings, the same on every visit; the first days fill up first
+  const NAMES = ['Anjali R.', 'Hari Krishnan', 'Meera Nair', 'Gokul S.', 'Devika M.', 'Arjun P.', 'Lakshmi V.', 'Sreehari K.', 'Nandana B.', 'Vishnu Prasad',
+    'Gayathri S.', 'Abhiram T.', 'Keerthana J.', 'Adithyan R.', 'Parvathy U.', 'Krishnapriya', 'Sandeep and group', 'Rahul Menon', 'Aswathy K.', 'Sruthi Lakshmi'];
+  const ARTS = ['Vocal', 'Vocal', 'Vocal', 'Violin', 'Mridangam', 'Veena', 'Flute', 'Nadaswaram', 'Keyboard', 'Bhajan group'];
+  const seeded = (seed) => () => {
+    seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  // On the real site the bookings come from the server (see "live bookings" below), so start empty there.
+  // Anywhere else (a preview) the made-up bookings show how a busy festival looks.
+  const LIVE = /(^|\.)ganasabha\.pages\.dev$|^localhost$/.test(location.hostname) || /ganasabha-app/.test(navigator.userAgent);
+  const slots = [];
+  for (let d = 0; d < FEST.days; d++) {
+    const r = seeded(2027 + d * 97), full = 0.82 - d * 0.06;
+    slots.push(TIMES.map(() => (!LIVE && r() < full ? { name: NAMES[Math.floor(r() * NAMES.length)], art: ARTS[Math.floor(r() * ARTS.length)] } : null)));
+  }
+
+  const store = {
+    get() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } },
+    set(v) { try { if (v) localStorage.setItem(KEY, JSON.stringify(v)); else localStorage.removeItem(KEY); } catch (e) { /* private mode: it lasts until you close the page */ } },
+  };
+  let mine = store.get();
+  if (!mine || !(mine.day >= 0 && mine.day < FEST.days && mine.turn >= 0 && mine.turn < TIMES.length) || slots[mine.day][mine.turn]) mine = null;
+  if (LIVE && mine && !mine.token) mine = null;     // a test booking from a preview isn't a real one
+  const place = () => { if (mine) slots[mine.day][mine.turn] = { name: mine.name, art: mine.art, piece: mine.piece, you: true }; };
+  place();
+
+  const form = $('book-form'), pass = $('pass'), err = $('form-error'), fName = $('f-name'), fPiece = $('f-piece'), fDay = $('f-day'), fPhone = $('f-phone');
+  // Indian mobile numbers are written many ways (98470 12345, 098470-12345, +91 9847012345): keep 10 digits.
+  const phoneOf = (v) => {
+    let d = String(v).replace(/[^\d]/g, '');
+    if (d.length === 12 && d.startsWith('91')) d = d.slice(2); else if (d.length === 11 && d.startsWith('0')) d = d.slice(1);
+    return /^[6-9]\d{9}$/.test(d) ? d : null;
+  };
+
+  /* ---------- live bookings ----------
+     On the real site everyone's bookings sit in one list on the server (functions/api), so the first person
+     to book a time gets it and everybody sees the same timetable. Your own booking is remembered on this
+     phone by its id and a secret token, which is what lets you move or cancel it. */
+  async function api(path, body) {
+    let r, data = null;
+    try {
+      r = await fetch(`/api/${path}`, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : { cache: 'no-store' });
+      data = await r.json();
+    } catch (e) { /* offline, or not JSON */ }
+    if (!r || !r.ok || !data) {
+      const er = new Error((data && data.error) || 'We couldn’t reach the booking list. Please check your internet and try again.');
+      er.data = data;
+      throw er;
+    }
+    return data;
+  }
+  function fillFrom(list) {
+    for (const row of slots) row.fill(null);
+    for (const [d, t, name, art] of list) if (slots[d] && t >= 0 && t < TIMES.length) slots[d][t] = { name, art };
+    if (mine && slots[mine.day][mine.turn]) Object.assign(slots[mine.day][mine.turn], { you: true, piece: mine.piece });
+  }
+  let loading = LIVE, loadMsg = '';
+  async function refresh() {
+    const q = mine && mine.token ? `?id=${encodeURIComponent(mine.id)}&token=${encodeURIComponent(mine.token)}` : '';
+    const data = await api(`turns${q}`);
+    if (mine && !data.mine) { mine = null; save(); toast('Your turn was cancelled. Please book again, or call the person in charge.'); }
+    else if (mine) Object.assign(mine, { day: data.mine.day, turn: data.mine.turn });
+    fillFrom(data.taken);
+    loading = false; loadMsg = '';
+    renderAll();
+  }
+  if (LIVE) {
+    $('test-note').textContent = 'Your name and what you perform show in the timetable for everyone. Your phone number doesn’t.';
+    // check for other people's bookings every 30 seconds while the page is open
+    setInterval(() => { if (!document.hidden) refresh().catch(() => {}); }, 30000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh().catch(() => {}); });
+  }
+  const tabs = $('day-tabs'), tbody = $('slots').tBodies[0], freeOnly = $('free-only');
+  let showDay = mine ? mine.day : 0, picked = null;
+  for (let d = 0; d < FEST.days; d++) fDay.insertAdjacentHTML('beforeend', `<option value="${d}">${longDay(d)}</option>`);
+
+  const freeOn = (d) => slots[d].filter((x) => !x).length;
+  const freeAll = () => slots.reduce((n, _, d) => n + freeOn(d), 0);
+
+  let meterShown = false;
+  function renderMeter() {
+    const free = freeAll(), all = FEST.days * TIMES.length;
+    $('all-count').textContent = all;
+    if (meterShown) {
+      $('free-count').textContent = free;
+      $('meter-fill').style.width = `${(free / all) * 100}%`;
+    }
+  }
+  function showMeter() {
+    meterShown = true;
+    const free = freeAll(), el = $('free-count');
+    $('meter-fill').style.width = `${(free / (FEST.days * TIMES.length)) * 100}%`;
+    if (reduce) { el.textContent = free; return; }
+    const t0 = performance.now();
+    const go = (now) => { const k = Math.min(1, (now - t0) / 1100); el.textContent = Math.round(free * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(go); };
+    requestAnimationFrame(go);
+  }
+
+  function renderTabs() {
+    tabs.innerHTML = slots.map((_, d) => {
+      const p = dayParts(d, { weekday: 'short', day: 'numeric' });
+      return `<button class="day-tab${mine && mine.day === d ? ' mine' : ''}" type="button" role="tab" data-day="${d}" aria-selected="${d === showDay}" aria-label="${longDay(d)}, ${freeOn(d)} free"><small>${p.weekday}</small><b>${p.day}</b><i>${freeOn(d)} free</i></button>`;
+    }).join('');
+    // Keep the chosen day in view inside the strip (only the strip scrolls, never the page).
+    const sel = tabs.children[showDay];
+    if (sel && (sel.offsetLeft < tabs.scrollLeft || sel.offsetLeft + sel.offsetWidth > tabs.scrollLeft + tabs.clientWidth)) {
+      tabs.scrollLeft = sel.offsetLeft - (tabs.clientWidth - sel.offsetWidth) / 2;
+    }
+    tabsEdge();
+  }
+  // Fade the strip's right edge while more days are hidden there, so it's clear it scrolls.
+  function tabsEdge() { tabs.classList.toggle('more', tabs.scrollLeft + tabs.clientWidth < tabs.scrollWidth - 4); }
+  tabs.addEventListener('scroll', tabsEdge, { passive: true });
+  addEventListener('resize', tabsEdge);
+  function renderTable(flash = -1) {
+    if (loading) {
+      tbody.innerHTML = `<tr class="slots-empty"><td colspan="2">${loadMsg || 'Loading the turns…'}</td></tr>`;
+      $('day-sum').innerHTML = `<b>${longDay(showDay)}</b>`;
+      return;
+    }
+    const rows = [];
+    TIMES.forEach((t, i) => {
+      const s = slots[showDay][i];
+      if (i === BREAK_AT && !freeOnly.checked) rows.push('<tr class="brk"><td colspan="2">12 noon to 4 pm · break</td></tr>');
+      if (freeOnly.checked && s && !s.you) return;
+      const time = `<td class="t">${span(t, '–')}</td>`;
+      const who = (inner, end = '') => `<td class="who"><div class="who-in"><div>${inner}</div>${end}</div></td>`;
+      if (!s) rows.push(`<tr class="free">${time}${who('<b>Free</b>', `<button class="take" type="button" data-turn="${i}">${mine ? 'Move here' : 'Take it'}</button>`)}</tr>`);
+      else if (s.you) rows.push(`<tr class="mine${i === flash ? ' flash' : ''}">${time}${who(`<b>${esc(s.name)}</b><span>${esc(s.art)}${s.piece ? ` · ${esc(s.piece)}` : ''}</span>`, '<span class="you">You</span>')}</tr>`);
+      else rows.push(`<tr>${time}${who(`<b>${esc(s.name)}</b><span>${esc(s.art)}</span>`)}</tr>`);
+    });
+    tbody.innerHTML = rows.join('') || '<tr class="slots-empty"><td colspan="2">No free turns left on this day. Try another day.</td></tr>';
+    const free = freeOn(showDay);
+    $('day-sum').innerHTML = `<b>${longDay(showDay)}</b> · ${free ? `${free} of ${TIMES.length} turns free` : 'full'}`;
+  }
+
+  function renderPass(isNew) {
+    form.hidden = Boolean(mine);
+    pass.hidden = !mine;
+    if (!mine) return;
+    const t = TIMES[mine.turn];
+    pass.innerHTML = `
+      <div class="pass-head"><span class="pass-tag">${LIVE ? 'Booked' : 'Test booking'}</span><span>Turn ${mine.turn + 1} of ${TIMES.length}</span></div>
+      <p class="pass-ml" lang="ml">നിങ്ങളുടെ ഊഴം</p>
+      <p class="pass-name">${esc(mine.name)}</p>
+      <p>${esc(mine.art)}${mine.piece ? ` · ${esc(mine.piece)}` : ''}</p>
+      <div class="pass-when"><div><span>Date</span><b>${longDay(mine.day)} ${FEST.y}</b></div><div><span>Time</span><b>${span(t)}</b></div></div>
+      <p class="pass-arrive">Check in at the stage by <b>${at(t - 30)}</b>. If you’re not there when your turn comes, it moves to the end of the day.</p>
+      <div class="pass-actions">
+        <button class="pa-main" type="button" data-act="times">Problem with this time? See all times</button>
+        <button type="button" data-act="cal">Add to calendar</button>
+        <button type="button" data-act="cancel">Cancel my turn</button>
+      </div>
+      <span class="pass-stamp" aria-hidden="true">Booked</span>`;
+    if (isNew) { pass.classList.remove('new'); void pass.offsetWidth; pass.classList.add('new'); }
+  }
+  function renderAll(flash) { renderMeter(); renderTabs(); renderTable(flash); renderPass(false); }
+
+  function setPicked(p) {
+    picked = p;
+    const box = $('picked');
+    box.hidden = !p;
+    if (p) {
+      box.innerHTML = `<span>You picked <b>${shortDay(p.day)}, ${at(TIMES[p.turn])}</b>.</span><button class="linkish" type="button" id="unpick">Choose for me instead</button>`;
+      fDay.value = String(p.day);
+    }
+    $('book-btn').textContent = p ? `Book ${shortDay(p.day)}, ${at(TIMES[p.turn])}` : 'Get my time';
+  }
+
+  let toastTimer = 0, undoFn = null;
+  function toast(msg, undo) {
+    const el = $('toast');
+    el.querySelector('span').textContent = msg;
+    $('undo').hidden = !undo;
+    undoFn = undo || null;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 6000);
+  }
+  $('undo').addEventListener('click', () => { const f = undoFn; undoFn = null; $('toast').classList.remove('show'); if (f) f(); });
+
+  const save = () => store.set(mine);
+  function moveTo(day, turn) {
+    if (LIVE) {
+      const before = { day: mine.day, turn: mine.turn };
+      api('move', { id: mine.id, token: mine.token, day, turn }).then((r) => {
+        Object.assign(mine, { day, turn }); save(); fillFrom(r.taken); showDay = day;
+        renderAll(turn); renderPass(true);
+        toast(`Your turn is now ${shortDay(day)}, ${at(TIMES[turn])}.`, () => { if (mine) moveTo(before.day, before.turn); });
+      }).catch((er) => { if (er.data && er.data.taken) { fillFrom(er.data.taken); renderAll(); } toast(er.message); });
+      return;
+    }
+    const before = { ...mine };
+    slots[mine.day][mine.turn] = null;
+    Object.assign(mine, { day, turn });
+    place(); save(); showDay = day;
+    renderAll(turn);
+    renderPass(true);
+    toast(`Your turn is now ${shortDay(day)}, ${at(TIMES[turn])}.`, () => {
+      if (slots[before.day][before.turn]) return;
+      slots[mine.day][mine.turn] = null;
+      mine = before; place(); save(); showDay = mine.day; renderAll(mine.turn);
+    });
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = fName.value.trim().replace(/\s+/g, ' '), piece = fPiece.value.trim().replace(/\s+/g, ' ');
+    const art = form.querySelector('input[name="art"]:checked');
+    const fail = (msg, el) => { err.textContent = msg; el.focus(); };
+    if (name.length < 2) return fail('Please write your name.', fName);
+    if (!art) return fail('Please choose what you perform.', form.querySelector('input[name="art"]'));
+    const phone = phoneOf(fPhone.value);
+    if (!phone) return fail('Please write your 10-digit mobile number.', fPhone);
+    if (LIVE) {
+      if (loading) return fail('The turns are still loading. Please wait a moment.', $('book-btn'));
+      const btn = $('book-btn'), label = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Booking…'; err.textContent = '';
+      const wantDay = picked ? picked.day : fDay.value === 'any' ? null : Number(fDay.value);
+      api('book', { name, art: art.value, piece, phone, day: wantDay, turn: picked ? picked.turn : null }).then((r) => {
+        mine = { id: r.id, token: r.token, name, art: art.value, piece, day: r.day, turn: r.turn };
+        save(); fillFrom(r.taken); showDay = r.day; setPicked(null);
+        renderAll(r.turn); renderPass(true);
+        pass.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+        setTimeout(() => twoHands(vw < 760 ? 22 : 28), reduce ? 0 : 450);
+        if (r.moved) toast('Someone took that time just before you, so you have the next free turn.');
+      }).catch((er) => {
+        if (er.data && er.data.taken) { fillFrom(er.data.taken); renderAll(); }
+        fail(er.message, /phone|mobile/i.test(er.message) ? fPhone : btn);
+      }).finally(() => { btn.disabled = false; btn.textContent = label; });
+      return;
+    }
+    let day = -1, turn = -1;
+    if (picked && !slots[picked.day][picked.turn]) ({ day, turn } = picked);
+    else {
+      const want = fDay.value === 'any' ? null : Number(fDay.value);
+      for (const d of want === null ? slots.keys() : [want]) {
+        const i = slots[d].indexOf(null);
+        if (i >= 0) { day = d; turn = i; break; }
+      }
+      if (day < 0) return fail(want === null ? 'Sorry, every turn is taken.' : `${longDay(want)} is full. Please choose another day.`, fDay);
+    }
+    err.textContent = '';
+    mine = { name, art: art.value, piece, day, turn };
+    place(); save(); showDay = day; setPicked(null);
+    renderAll(turn);
+    renderPass(true);
+    pass.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    setTimeout(() => twoHands(vw < 760 ? 22 : 28), reduce ? 0 : 450);   // a handful of betel leaves for the Lord
+  });
+  fDay.addEventListener('change', () => setPicked(null));
+  form.addEventListener('click', (e) => { if (e.target.id === 'unpick') { setPicked(null); fDay.value = 'any'; } });
+  form.addEventListener('input', () => { err.textContent = ''; });
+
+  function addToCalendar() {
+    const start = startsAt(mine.day, mine.turn), end = new Date(start.getTime() + TURN * 60000);
+    const stamp = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    const text = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Ganasabha 2027//EN', 'BEGIN:VEVENT',
+      `UID:ganasabha-${mine.day}-${mine.turn}-${Date.now()}`, `DTSTAMP:${stamp(new Date())}`, `DTSTART:${stamp(start)}`, `DTEND:${stamp(end)}`,
+      `SUMMARY:My Ganasabha turn (${mine.art.replace(/[,;\\]/g, ' ')})`, 'LOCATION:Thiruvarppu Sree Krishna Temple\\, Kottayam',
+      'DESCRIPTION:Check in at the stage 30 minutes before your turn.', 'BEGIN:VALARM', 'TRIGGER:-PT90M', 'ACTION:DISPLAY', 'DESCRIPTION:Ganasabha turn soon', 'END:VALARM',
+      'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'text/calendar' }));
+    a.download = 'ganasabha-turn.ics';
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+
+  pass.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]');
+    if (!b || !mine) return;
+    if (b.dataset.act === 'times') {
+      showDay = mine.day; renderTabs(); renderTable(mine.turn);
+      $('times').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    } else if (b.dataset.act === 'cal') addToCalendar();
+    else if (b.dataset.act === 'cancel' && LIVE) {
+      // a real cancel gives the time away, so ask for a second tap instead of offering undo
+      if (b.dataset.armed !== '1') {
+        b.dataset.armed = '1'; b.textContent = 'Tap again to cancel your turn';
+        setTimeout(() => { if (b.isConnected) { b.dataset.armed = ''; b.textContent = 'Cancel my turn'; } }, 4000);
+        return;
+      }
+      api('cancel', { id: mine.id, token: mine.token }).then((r) => {
+        mine = null; save(); fillFrom(r.taken); renderAll();
+        toast('Your turn is cancelled.');
+      }).catch((er) => toast(er.message));
+    }
+    else if (b.dataset.act === 'cancel') {
+      const before = mine;
+      slots[mine.day][mine.turn] = null; mine = null; save();
+      renderAll();
+      toast('Your turn is cancelled.', () => { if (slots[before.day][before.turn]) return; mine = before; place(); save(); showDay = mine.day; renderAll(mine.turn); });
+    }
+  });
+
+  tabs.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-day]');
+    if (!b) return;
+    showDay = Number(b.dataset.day);
+    renderTabs(); renderTable();
+    const sel = tabs.querySelector('[aria-selected="true"]');
+    tabs.scrollTo({ left: sel.offsetLeft - (tabs.clientWidth - sel.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+  });
+  freeOnly.addEventListener('change', () => renderTable());
+  tbody.addEventListener('click', (e) => {
+    const b = e.target.closest('.take');
+    if (!b) return;
+    const turn = Number(b.dataset.turn);
+    if (slots[showDay][turn]) return;
+    if (mine) { moveTo(showDay, turn); return; }
+    // not booked yet: take this time to the form
+    setPicked({ day: showDay, turn });
+    $('book').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    setTimeout(() => fName.focus({ preventScroll: true }), reduce ? 0 : 600);
+  });
+
+  /* ---------- the person in charge ---------- */
+  const callSheet = $('sheet'), call = $('pic-call'), digits = IN_CHARGE.phone.replace(/[^\d+]/g, '');
+  $('pic-name').textContent = IN_CHARGE.name || 'Name to be added';
+  $('pic-role').textContent = IN_CHARGE.role;
+  $('pic-phone').textContent = IN_CHARGE.phone || 'Phone number to be added';
+  if (IN_CHARGE.name) $('pic-initial').textContent = IN_CHARGE.name.trim()[0].toUpperCase();
+  if (digits) {
+    call.href = `tel:${digits}`;
+    call.textContent = `Call ${IN_CHARGE.phone}`;
+    $('pic-note').textContent = 'If the button doesn’t open your phone app, dial the number above.';
+  } else {
+    call.removeAttribute('href');
+    call.setAttribute('aria-disabled', 'true');
+    call.setAttribute('role', 'link');
+    $('pic-note').textContent = 'The phone number will be added here soon.';
+  }
+  document.addEventListener('click', (e) => {
+    if (!(e.target instanceof Element) || !e.target.closest('[data-call]')) return;
+    if (callSheet.showModal) callSheet.showModal(); else callSheet.setAttribute('open', '');
+  });
+  callSheet.addEventListener('click', (e) => { if (e.target === callSheet) callSheet.close(); });   // a tap outside the card closes it
+  const fab = $('fab'), hero = document.querySelector('.hero');
+  if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => fab.classList.toggle('show', !en.isIntersecting), { threshold: 0.3 }).observe(hero);
+  else fab.classList.add('show');
+
+  /* ---------- the countdown ---------- */
+  const OPEN = Date.UTC(FEST.y, FEST.m - 1, FEST.d) + (6 * 60 - IST) * 60000;
+  const CLOSE = OPEN + (FEST.days - 1) * 864e5 + 15 * 3600e3;
+  function tick() {
+    const now = Date.now(), el = $('count');
+    if (now < OPEN) {
+      const s = Math.floor((OPEN - now) / 1000);
+      el.innerHTML = `Starts in <b>${Math.floor(s / 86400)} days</b> · <b>${pad(Math.floor(s % 86400 / 3600))}:${pad(Math.floor(s % 3600 / 60))}:${pad(s % 60)}</b>`;
+    } else if (now < CLOSE) {
+      el.innerHTML = `On now: <b>day ${Math.floor((now - OPEN) / 864e5) + 1} of ${FEST.days}</b>`;
+    } else el.textContent = 'Ganasabha 2027 has ended. Thank you for coming.';
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ---------- cards rise into place as you reach them ---------- */
+  const cards = document.querySelectorAll('.reveal');
+  const shown = (card) => {
+    card.classList.add('in');
+    if (card.closest('#programme')) showMeter();
+  };
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver((entries) => {
+      for (const en of entries) if (en.isIntersecting) { io.unobserve(en.target); shown(en.target); }
+    }, { threshold: 0.04, rootMargin: '0px 0px -12% 0px' });
+    cards.forEach((c) => io.observe(c));
+  } else cards.forEach(shown);
+
+  renderAll();
+  if (LIVE) refresh().catch(() => { loadMsg = 'We couldn’t reach the booking list. Check your internet: we’ll keep trying.'; renderTable(); });
+
+  const relayout = () => { layout(); fit(); readScroll(); applyZoom(zoomShown); zoomDrawn = zoomShown; render(); kick(); fxSize(); fxKick(); };
+  addEventListener('scroll', () => { readScroll(); kick(); }, { passive: true });
+  let resizing = 0;
+  addEventListener('resize', () => { if (!resizing) resizing = requestAnimationFrame(() => { resizing = 0; relayout(); }); });
+  wideQ.addEventListener?.('change', relayout);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { readScroll(); kick(); });
+  relayout();
+})();
+</script>
+</body>
+</html>
