@@ -106,12 +106,9 @@
   .hero { position: relative; }
   .brand {
     position: absolute; z-index: 2; top: max(16px, env(safe-area-inset-top, 0px)); left: max(18px, env(safe-area-inset-left, 0px));
-    display: flex; align-items: center; gap: 11px;
+    display: flex;
   }
   .emblem { display: block; flex: none; width: 52px; height: 52px; border-radius: 50%; box-shadow: 0 0 0 2px var(--gold), 0 0 0 4px rgb(20 13 9 / .5), 0 8px 22px rgb(0 0 0 / .45); }
-  .brand-name { margin: 0; display: grid; line-height: 1.15; text-shadow: 0 1px 12px rgb(0 0 0 / .75); }
-  .brand-name b { font-family: var(--display); font-weight: 400; font-size: 1.15rem; color: var(--milk); }
-  .brand-name small { font-size: .66rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-light); }
   @media (min-width: 861px) {
     .brand { top: 26px; left: calc(18px + clamp(0px, 5vw, 80px)); }
     .emblem { width: 60px; height: 60px; }
@@ -533,7 +530,6 @@
   <header class="hero wrap">
     <div class="brand fx" style="--d: 500ms">
       <img class="emblem" src="media/elephant-128.webp" width="52" height="52" alt="">
-      <p class="brand-name"><b>Thiruvarppu</b><small>Ganasabha 2027</small></p>
     </div>
     <div class="col">
       <p class="eyebrow fx" style="--d: 900ms">Thiruvarppu · Kottayam · Kerala</p>
