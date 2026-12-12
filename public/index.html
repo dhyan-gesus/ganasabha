@@ -102,6 +102,20 @@
 
   .hero { min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; }
   .hero .col { padding-bottom: max(26px, env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 10px; }
+  /* the site's emblem, the temple elephant (the same picture as the app icon), top left of the welcome */
+  .hero { position: relative; }
+  .brand {
+    position: absolute; z-index: 2; top: max(16px, env(safe-area-inset-top, 0px)); left: max(18px, env(safe-area-inset-left, 0px));
+    display: flex; align-items: center; gap: 11px;
+  }
+  .emblem { display: block; flex: none; width: 52px; height: 52px; border-radius: 50%; box-shadow: 0 0 0 2px var(--gold), 0 0 0 4px rgb(20 13 9 / .5), 0 8px 22px rgb(0 0 0 / .45); }
+  .brand-name { margin: 0; display: grid; line-height: 1.15; text-shadow: 0 1px 12px rgb(0 0 0 / .75); }
+  .brand-name b { font-family: var(--display); font-weight: 400; font-size: 1.15rem; color: var(--milk); }
+  .brand-name small { font-size: .66rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-light); }
+  @media (min-width: 861px) {
+    .brand { top: 26px; left: calc(18px + clamp(0px, 5vw, 80px)); }
+    .emblem { width: 60px; height: 60px; }
+  }
   .eyebrow {
     margin: 0; display: flex; align-items: center; gap: .7em;
     font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-light);
@@ -439,6 +453,11 @@
   .foot-in { max-width: 1100px; margin: 0 auto; padding-block: 30px 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 48px; }
   .foot h3 { margin: 0 0 6px; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--kumkum-deep); }
   .foot p { margin: 0 0 8px; font-size: .9rem; color: var(--ink-soft); }
+  .foot-brand { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+  .foot-brand img { flex: none; width: 60px; height: 60px; border-radius: 50%; box-shadow: 0 0 0 2px var(--gold), 0 6px 16px rgb(0 0 0 / .2); }
+  .foot .foot-brand p { margin: 0; display: grid; gap: 2px; }
+  .foot-brand b { font-family: var(--display); font-weight: 400; font-size: 1.3rem; line-height: 1.1; color: var(--ink); }
+  .foot-brand span { font-size: .85rem; color: var(--ink-soft); }
 
   @media (min-aspect-ratio: 1/1) {
     .hero { align-items: center; }
@@ -512,6 +531,10 @@
 
 <main>
   <header class="hero wrap">
+    <div class="brand fx" style="--d: 500ms">
+      <img class="emblem" src="media/elephant-128.webp" width="52" height="52" alt="">
+      <p class="brand-name"><b>Thiruvarppu</b><small>Ganasabha 2027</small></p>
+    </div>
     <div class="col">
       <p class="eyebrow fx" style="--d: 900ms">Thiruvarppu · Kottayam · Kerala</p>
       <p class="ml-name fx" lang="ml" style="--d: 120ms">തിരുവാർപ്പ് ക്ഷേത്രത്തിലേക്ക് സ്വാഗതം</p>
@@ -713,6 +736,10 @@
 
 <footer class="foot wrap">
   <div class="foot-in">
+    <div class="foot-brand">
+      <img src="media/elephant-128.webp" width="60" height="60" alt="" loading="lazy" decoding="async">
+      <p><b>Thiruvarppu Sree Krishna Temple</b><span>Ganasabha 2027 · Thiruvarppu, Kottayam, Kerala</span></p>
+    </div>
     <div>
       <h3>About this page</h3>
       <p>An unofficial guide. It is not the temple's website and is not affiliated with the temple or the Travancore Devaswom Board. Timings follow the sun and can change, so confirm at the temple.</p>
