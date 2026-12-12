@@ -1,0 +1,10 @@
+# Netlify settings: thiruvarputemple.netlify.app, linked to this GitHub repo, so every push updates it.
+[build]
+  publish = "public"
+  # The page points share links and the WhatsApp preview at ganasabha.pages.dev.
+  # On Netlify, point them at Netlify's own address ($URL) instead.
+  command = "sed -i \"s|https://ganasabha.pages.dev/|${URL}/|g\" public/index.html"
+
+[functions]
+  # functions/ is the Cloudflare booking code, which Netlify can't run, so keep Netlify from picking it up
+  directory = "netlify/functions"
