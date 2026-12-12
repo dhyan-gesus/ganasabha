@@ -4,8 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Thiruvarppu Sree Krishna Temple</title>
-<meta name="description" content="An unofficial guide to Thiruvarppu Sree Krishna Swamy Temple in Kottayam, Kerala: the temple that opens at 2 am for its hungry Krishna.">
+<meta name="description" content="Ganasabha 2027 at Thiruvarppu Sree Krishna Temple, Kottayam: ten days of music on the temple stage. Singers and musicians book their own turn here.">
 <meta name="theme-color" content="#140d09">
+<!-- what WhatsApp and others show when someone shares the link -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ganasabha.pages.dev/">
+<meta property="og:site_name" content="Ganasabha">
+<meta property="og:title" content="Ganasabha 2027 · Thiruvarppu Sree Krishna Temple">
+<meta property="og:description" content="Ten days of music on the temple stage. Book your turn to sing or play.">
+<meta property="og:image" content="https://ganasabha.pages.dev/media/og-1200.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A temple elephant carrying the deity, decorated with garlands">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23140d09'/%3E%3Cpath d='M32 10c9 9 13 17 13 25a13 13 0 0 1-26 0c0-8 4-16 13-25z' fill='%23e8b54a'/%3E%3Cpath d='M32 24c4 4 6 8 6 12a6 6 0 0 1-12 0c0-4 2-8 6-12z' fill='%23fff3d6'/%3E%3Crect x='14' y='48' width='36' height='6' rx='3' fill='%23b8322a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -87,7 +98,7 @@
     font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-light);
   }
   .eyebrow::before { content: ""; width: 30px; height: 2px; background: currentColor; flex: none; }
-  .ml-name { margin: 0; font-family: var(--ml); font-weight: 800; font-size: clamp(1.25rem, 2.6vw, 2.05rem); line-height: 1.5; color: var(--gold-light); text-shadow: 0 1px 16px rgb(0 0 0 / .5); }
+  .ml-name { margin: 0; font-family: var(--ml); font-weight: 800; font-size: clamp(1.25rem, 2.1vw, 1.7rem); line-height: 1.5; color: var(--gold-light); text-shadow: 0 1px 16px rgb(0 0 0 / .5); }
   .name {
     margin: 0; font-family: var(--display); font-weight: 400;
     font-size: clamp(2.55rem, 6.2vw, 5.6rem); line-height: .98; color: var(--milk);
@@ -163,6 +174,8 @@
   .label { margin: 0; font-family: var(--ml); font-weight: 600; font-size: 1rem; line-height: 1.6; color: var(--kumkum); }
   .card h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.05; text-wrap: balance; }
   .card p { margin: 0; color: var(--ink-soft); }
+  /* no lonely last word ("pm.", "10.") at the end of a paragraph */
+  .card p, .day .what, .fun td, .lede, .finale p { text-wrap: pretty; }
   .card p.big { color: var(--ink); font-size: 1.12rem; }
 
   .day { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 0; }
@@ -217,7 +230,7 @@
   .form[hidden], .pass[hidden] { display: none; }
   .fld { display: grid; gap: 7px; margin: 0; padding: 0; border: 0; min-width: 0; }
   .fld-name { padding: 0; font-weight: 700; color: var(--ink); }
-  .fld-name i { font-style: normal; font-weight: 400; font-size: .88rem; color: var(--ink-soft); margin-left: .3em; }
+  .fld-name i { font-style: normal; font-weight: 400; font-size: .88rem; color: var(--ink-soft); margin-left: .3em; white-space: nowrap; }
   .form input[type="text"], .form input[type="tel"], .form select {
     width: 100%; min-width: 0; padding: .68em .85em; border: 1.5px solid rgb(168 120 40 / .5); border-radius: 8px;
     background: var(--milk); color: var(--ink); font: inherit; font-size: 1.05rem;
@@ -269,9 +282,13 @@
     color: var(--cream); font: inherit; font-weight: 700; font-size: .92rem; cursor: pointer; transition: background-color .15s ease;
   }
   .pass-actions button:hover { background: rgb(243 199 110 / .15); }
+  .pass-actions button:not(.pa-quiet) { flex: 1 1 auto; }
   .pass-actions .pa-main { background: var(--gold); border-color: var(--gold); color: var(--ink); }
   .pass-actions .pa-main:hover { background: var(--gold-light); }
   .pass-actions button:active { transform: translateY(1px); }
+  /* cancelling is the rare, last-resort choice: a quiet link, not a third big button */
+  .pass-actions .pa-quiet { border-color: transparent; padding-inline: .5em; font-weight: 400; color: rgb(255 248 236 / .72); text-decoration: underline; text-underline-offset: 3px; }
+  .pass-actions .pa-quiet:hover { background: none; color: var(--cream); }
   .pass-stamp {
     position: absolute; right: 14px; top: 64px; padding: 3px 10px; border: 2.5px solid #7fd08f; border-radius: 6px;
     color: #7fd08f; font-weight: 700; font-size: .9rem; letter-spacing: .14em; text-transform: uppercase; transform: rotate(-11deg); opacity: .9;
@@ -347,7 +364,7 @@
     transition: transform .5s cubic-bezier(.2, .8, .2, 1.25), opacity .3s ease, background-color .15s ease;
   }
   .fab.show { transform: none; opacity: 1; }
-  .fab.typing { transform: translateY(150%); opacity: 0; pointer-events: none; }
+  .fab.typing, .fab.clear { transform: translateY(150%); opacity: 0; pointer-events: none; }
   /* during the festival: who is on stage right now */
   .live-dot { display: inline-block; width: .55em; height: .55em; margin-right: .45em; border-radius: 50%; background: #e2463b; box-shadow: 0 0 0 0 rgb(226 70 59 / .6); animation: livedot 1.6s ease-out infinite; vertical-align: .05em; }
   @keyframes livedot { to { box-shadow: 0 0 0 .55em rgb(226 70 59 / 0); } }
@@ -379,7 +396,7 @@
   .person { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 8px; background: rgb(230 176 74 / .16); }
   .avatar { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--kumkum); color: var(--cream); font-family: var(--display), var(--ml); font-size: 1.4rem; }
   .person b { display: block; color: var(--ink); }
-  .person span { display: block; font-size: .9rem; color: var(--ink-soft); }
+  .person div span { display: block; font-size: .9rem; color: var(--ink-soft); }
   .call { background: #2f6b3a; }
   .call:hover { background: #26582f; }
   .call[aria-disabled="true"] { background: #b9ab98; color: var(--ink-soft); cursor: not-allowed; }
@@ -557,8 +574,8 @@
           </div>
         </fieldset>
         <label class="fld">
-          <span class="fld-name">What would you like to present? <i>Optional</i></span>
-          <input type="text" id="f-piece" name="piece" maxlength="60" placeholder="For example, a keerthanam in Mohanam">
+          <span class="fld-name">What will you present? <i>Optional</i></span>
+          <input type="text" id="f-piece" name="piece" maxlength="60" placeholder="A keerthanam in Mohanam">
         </label>
         <label class="fld">
           <span class="fld-name">Which day suits you?</span>
@@ -731,7 +748,7 @@
     for (const p of new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(d)) o[p.type] = p.value;
     return { y: +o.year, m: +o.month, d: +o.day, h: +o.hour % 24, mi: +o.minute };
   };
-  const fmt = (d) => new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true }).format(d).replace(/\s?([ap])\.?m\.?/i, (m, a) => ` ${a.toLowerCase()}m`);
+  const fmt = (d) => new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true }).format(d).replace(/\s?([ap])\.?m\.?/i, (m, a) => ` ${a.toLowerCase()}m`);
   // sunrise and sunset (standard solar equations, as used by SunCalc)
   function sun(y, m, d) {
     const rad = Math.PI / 180, dayMs = 864e5, J1970 = 2440588, J2000 = 2451545;
@@ -1141,11 +1158,12 @@
     if (h === 12 && m === 0) return { t: '12 noon', ap: '' };
     return { t: `${(h + 11) % 12 + 1}:${pad(m)}`, ap: h < 12 ? 'am' : 'pm' };
   };
-  const at = (min) => { const c = clock(min); return c.ap ? `${c.t} ${c.ap}` : c.t; };
+  // a no-break space keeps "6:30 am" together when a line wraps
+  const at = (min) => { const c = clock(min); return c.ap ? `${c.t} ${c.ap}` : c.t; };
   // "6:00 to 6:30 am", "11:30 am to 12 noon"; the table uses a dash
   const span = (min, sep = ' to ') => {
     const a = clock(min), b = clock(min + TURN);
-    return a.ap === b.ap ? `${a.t}${sep}${b.t} ${b.ap}` : `${at(min)}${sep}${at(min + TURN)}`;
+    return a.ap === b.ap ? `${a.t}${sep}${b.t} ${b.ap}` : `${at(min)}${sep}${at(min + TURN)}`;
   };
   const startsAt = (day, turn) => new Date(Date.UTC(FEST.y, FEST.m - 1, FEST.d + day) + (TIMES[turn] - IST) * 60000);
 
@@ -1303,9 +1321,9 @@
       <div class="pass-when"><div><span>Date</span><b>${longDay(mine.day)} ${FEST.y}</b></div><div><span>Time</span><b>${span(t)}</b></div></div>
       <p class="pass-arrive">Check in at the stage by <b>${at(t - 30)}</b>. If you’re not there when your turn comes, it moves to the end of the day.</p>
       <div class="pass-actions">
-        <button class="pa-main" type="button" data-act="times">Problem with this time? See all times</button>
+        <button class="pa-main" type="button" data-act="times">Change my time</button>
         <button type="button" data-act="cal">Add to calendar</button>
-        <button type="button" data-act="cancel">Cancel my turn</button>
+        <button class="pa-quiet" type="button" data-act="cancel">Cancel my turn</button>
       </div>
       <span class="pass-stamp" aria-hidden="true">Booked</span>`;
     if (isNew) { pass.classList.remove('new'); void pass.offsetWidth; pass.classList.add('new'); }
@@ -1546,6 +1564,12 @@
   /* ---------- the Call button steps aside while you type, so it never covers the form ---------- */
   document.addEventListener('focusin', (e) => { if (e.target instanceof Element && e.target.matches('input, select, textarea')) fab.classList.add('typing'); });
   document.addEventListener('focusout', () => setTimeout(() => { if (!(document.activeElement instanceof Element && document.activeElement.matches('input, select, textarea'))) fab.classList.remove('typing'); }, 50));
+  // ...and while the timetable scrolls past underneath it, so it never sits on a "Take it" button
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([en]) => {
+      fab.classList.toggle('clear', en.isIntersecting && en.boundingClientRect.right > fab.getBoundingClientRect().left - 8);
+    }, { rootMargin: '-86% 0px 0px 0px' }).observe(tbody);
+  }
 
   /* ---------- cards rise into place as you reach them ---------- */
   const cards = document.querySelectorAll('.reveal');
