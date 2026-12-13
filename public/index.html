@@ -86,9 +86,18 @@
     background: linear-gradient(180deg, rgb(14 9 6 / .42) 0%, rgb(14 9 6 / 0) 13%, rgb(14 9 6 / 0) 44%, rgb(14 9 6 / .5) 62%, rgb(14 9 6 / .9) 100%);
   }
   @media (min-aspect-ratio: 1/1) {
-    .backdrop { display: block; }
+    /* behind the photo, a blurred copy of it at the same place, a little larger, melting into the dark on its left:
+       so the sharp elephant fades into its own blur, and the blur into the night, with no seam */
+    .backdrop {
+      display: block; background-position: right 40%; background-size: auto 118%;
+      -webkit-mask-image: linear-gradient(90deg, transparent calc(100% - 60px - 92vh), #000 calc(100% - 60px - 52vh));
+      mask-image: linear-gradient(90deg, transparent calc(100% - 60px - 92vh), #000 calc(100% - 60px - 52vh));
+    }
     #photo { object-fit: contain; object-position: 100% 50%; }
-    .js #photo { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%); mask-image: linear-gradient(90deg, transparent 0, #000 16%); }
+    .js #photo {
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, rgb(0 0 0 / .2) 9%, rgb(0 0 0 / .55) 19%, rgb(0 0 0 / .86) 29%, #000 38%);
+      mask-image: linear-gradient(90deg, transparent 0, rgb(0 0 0 / .2) 9%, rgb(0 0 0 / .55) 19%, rgb(0 0 0 / .86) 29%, #000 38%);
+    }
     .scrim { background: linear-gradient(90deg, rgb(14 9 6 / .82) 0%, rgb(14 9 6 / .6) 32%, rgb(14 9 6 / 0) 58%), linear-gradient(0deg, rgb(14 9 6 / .55) 0%, rgb(14 9 6 / 0) 28%); }
   }
 
