@@ -1,7 +1,7 @@
 {
-  "name": "Thiruvarppu Sree Krishna Temple",
-  "short_name": "Thiruvarppu",
-  "description": "Ganasabha 2027 at Thiruvarppu Sree Krishna Temple: book your turn to sing or play on the temple stage.",
+  "name": "THIRUVARPPU SREEKRISHNA GANASABHA",
+  "short_name": "GANASABHA",
+  "description": "Ten days of Carnatic classical music at Thiruvarppu Sree Krishna Temple: book your turn to sing or play on the temple stage.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

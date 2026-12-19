@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Thiruvarppu Sree Krishna Temple</title>
-<meta name="description" content="Ganasabha 2027 at Thiruvarppu Sree Krishna Temple, Kottayam: ten days of music on the temple stage. Singers and musicians book their own turn here.">
+<title>THIRUVARPPU SREEKRISHNA GANASABHA</title>
+<meta name="description" content="THIRUVARPPU SREEKRISHNA GANASABHA: ten days of Carnatic classical music at Thiruvarppu Sree Krishna Temple, Kottayam. Singers and musicians book their own turn here.">
 <meta name="theme-color" content="#140d09">
 <!-- what WhatsApp and others show when someone shares the link -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ganasabha.pages.dev/">
-<meta property="og:site_name" content="Ganasabha">
-<meta property="og:title" content="Ganasabha 2027 · Thiruvarppu Sree Krishna Temple">
-<meta property="og:description" content="Ten days of music on the temple stage. Book your turn to sing or play.">
+<meta property="og:site_name" content="THIRUVARPPU SREEKRISHNA GANASABHA">
+<meta property="og:title" content="THIRUVARPPU SREEKRISHNA GANASABHA">
+<meta property="og:description" content="15 to 24 April 2027 at Thiruvarppu Sree Krishna Temple. Book your turn to sing or play.">
 <meta property="og:image" content="https://ganasabha.pages.dev/media/og-1200.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A temple elephant carrying the deity, decorated with garlands">
+<meta property="og:image:alt" content="THIRUVARPPU SREEKRISHNA GANASABHA, beside a temple elephant carrying the deity">
 <meta name="twitter:card" content="summary_large_image">
 <!-- the logo: the temple elephant from the photo, as real files so shortcuts and home screens show it too
      (favicon.ico, next to this page, is for Windows shortcuts) -->
@@ -25,13 +25,18 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <!-- the home-screen details; browsers refuse to read them from a file opened off the disk, so only ask for them online -->
 <script>if (location.protocol !== 'file:') document.write('<link rel="manifest" href="manifest.webmanifest">');</script>
-<meta name="application-name" content="Thiruvarppu Temple">
-<meta name="apple-mobile-web-app-title" content="Thiruvarppu Temple">
+<meta name="application-name" content="THIRUVARPPU SREEKRISHNA GANASABHA">
+<!-- the label under a home-screen icon has room for about 12 letters, so it gets the last word of the name -->
+<meta name="apple-mobile-web-app-title" content="GANASABHA">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700&family=Noto+Serif+Malayalam:wght@600;800&family=Rozha+One&display=swap">
 <link rel="preload" as="image" href="media/aarattu-1280.jpg" imagesrcset="media/aarattu-1280.jpg 1280w, media/aarattu-2244.jpg 2244w" imagesizes="(min-aspect-ratio: 1/1) 80vh, 80vh">
-<script>document.documentElement.classList.add('js');</script>
+<script>
+  document.documentElement.classList.add('js');
+  // if the page's script can't run (a very old phone), drop back to the plain page: nothing hidden, nothing dark
+  addEventListener('error', (e) => { if (!window.pageReady && e instanceof ErrorEvent) document.documentElement.classList.remove('js'); });
+</script>
 <style>
   /* A real photograph of a temple elephant carrying the deity fills the screen. Tap it, and a handful of real
      betel leaves (cut out of photographs) is thrown from where you stand: they fly in an arc to the idol,
@@ -48,16 +53,20 @@
     --gold-light: #f3c76e;
     --cream: #fbf4e6;
     --milk: #fff8ec;
-    --paper: rgb(251 244 230 / .94);
+    --paper: #f7efe0;
     --line: rgb(168 120 40 / .26);
     --night: #140d09;
-    --display: "Rozha One", Georgia, serif;
+    --display: "Rozha One", "Rozha stand-in", Georgia, serif;
+    --name-w: min(100vw - 36px, 580px, 76vh);   /* how wide the name is set */
     --ml: "Noto Serif Malayalam", "Manjari", "Nirmala UI", serif;
     --body: "Manjari", "Segoe UI", system-ui, sans-serif;
     color-scheme: light;
   }
+  /* until Rozha One arrives, Georgia at the same width, so the name doesn't jump or spill over */
+  @font-face { font-family: "Rozha stand-in"; src: local("Georgia"); size-adjust: 88%; }
   *, *::before, *::after { box-sizing: border-box; }
-  html { background: var(--night); scroll-behavior: smooth; }
+  html { background: var(--night); scroll-behavior: smooth; scroll-padding-top: calc(56px + env(safe-area-inset-top, 0px)); }
+  ::selection { background: var(--gold); color: var(--ink); }
   body { margin: 0; background: var(--night); color: var(--ink); font: 400 1.0625rem/1.65 var(--body); -webkit-text-size-adjust: 100%; }
   a { color: var(--kumkum-deep); }
 
@@ -68,6 +77,12 @@
   #photo { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 52.6% 31%; transform-origin: 0 0; }
   .js #photo { opacity: 0; transition: opacity .9s ease; will-change: transform; }
   .js #photo.ready { opacity: 1; }
+  /* the same photo, alive: see "the living photograph" in the script. Until it's ready, or where it can't run, the still one shows. */
+  #living { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .6s ease; }
+  .stage.living #living { opacity: 1; }
+  .stage.living .cam { animation: none; }
+  .stage.living .sun { display: none; }       /* the living photo draws its own sunlight */
+  .js .stage.solo #photo { visibility: hidden; }
   #leaves { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   /* The scene is alive: the "camera" drifts very slowly, as if someone were filming by hand; the light on
      the idol swells and settles like the sun coming through cloud; gold catches the light; a few flowers drift down. */
@@ -81,9 +96,19 @@
     background: radial-gradient(ellipse 70% 42% at var(--sx, 50%) var(--sy, 33%), rgb(255 214 140 / .9), rgb(255 190 110 / 0) 72%); }
   @keyframes sun { 0% { opacity: .1; } 45% { opacity: .55; } 100% { opacity: .22; } }
   #fx { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  /* The opening: the scene starts in the dark, lamplight finds the idol first, then everything else.
+     Two still pictures that only fade, so it costs a phone almost nothing. */
+  .dusk { display: none; }
+  .js .dusk { display: block; position: absolute; inset: 0; }
+  .js .dusk::before, .js .dusk::after { content: ""; position: absolute; inset: 0; }
+  .js .dusk::before { background: radial-gradient(circle at var(--sx, 50%) var(--sy, 29%), rgb(12 7 4 / 0) 0, rgb(12 7 4 / .5) 15vmax, rgb(12 7 4 / .95) 34vmax); }
+  .js .dusk::after { background: #0c0704; }
+  .js .lit .dusk::after { animation: lightUp 1.3s ease-in-out .1s both; }
+  .js .lit .dusk::before { animation: lightUp 1.9s ease-in-out 1.1s both; }
+  @keyframes lightUp { to { opacity: 0; visibility: hidden; } }
   .scrim {
     position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgb(14 9 6 / .42) 0%, rgb(14 9 6 / 0) 13%, rgb(14 9 6 / 0) 44%, rgb(14 9 6 / .5) 62%, rgb(14 9 6 / .9) 100%);
+    background: linear-gradient(180deg, rgb(14 9 6 / .42) 0%, rgb(14 9 6 / 0) 13%, rgb(14 9 6 / 0) 36%, rgb(14 9 6 / .62) 54%, rgb(14 9 6 / .93) 100%);
   }
   @media (min-aspect-ratio: 1/1) {
     /* behind the photo, a blurred copy of it at the same place, a little larger, melting into the dark on its left:
@@ -117,25 +142,43 @@
     position: absolute; z-index: 2; top: max(16px, env(safe-area-inset-top, 0px)); left: max(18px, env(safe-area-inset-left, 0px));
     display: flex;
   }
-  .emblem { display: block; flex: none; width: 52px; height: 52px; border-radius: 50%; box-shadow: 0 0 0 2px var(--gold), 0 0 0 4px rgb(20 13 9 / .5), 0 8px 22px rgb(0 0 0 / .45); }
+  .emblem { display: block; flex: none; width: 52px; height: 52px; border-radius: 50%; box-shadow: 0 8px 22px rgb(0 0 0 / .45); }
+  /* light runs slowly round its gold rim */
+  .brand::before { content: ""; position: absolute; z-index: -1; inset: -3px; border-radius: 50%; background: conic-gradient(var(--gold-deep), var(--gold) 25%, #fff6d8 38%, var(--gold) 50%, var(--gold-deep) 75%, #6b4713 88%, var(--gold-deep)); animation: turn 9s linear infinite; }
+  @keyframes turn { to { transform: rotate(1turn); } }
   @media (min-width: 861px) {
     .brand { top: 26px; left: calc(18px + clamp(0px, 5vw, 80px)); }
     .emblem { width: 60px; height: 60px; }
   }
-  .eyebrow {
-    margin: 0; display: flex; align-items: center; gap: .7em;
-    font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-light);
+  .ml-name { margin: 0; font-family: var(--ml); font-weight: 800; font-size: calc(var(--name-w) / 16.8); line-height: 1.5; color: var(--gold-light); text-shadow: 0 1px 16px rgb(0 0 0 / .5); white-space: nowrap; }
+  .where { margin: -4px 0 2px; font-size: 1.06rem; color: rgb(255 248 236 / .88); text-shadow: 0 1px 12px rgb(0 0 0 / .6); }
+  /* The name: three lines set to one width, like the board outside a kacheri. Each size is the width divided by
+     how wide that word is in Rozha One (6.43, 6.34 and 5.59 ems). The light on it warms toward the bottom, as if
+     a lamp stood below. */
+  .name { margin: 0; width: var(--name-w); font-family: var(--display); font-weight: 400; line-height: .93; }
+  .name .word { position: relative; isolation: isolate; display: block; white-space: nowrap; font-size: calc(var(--name-w) / 6.46); --top: #fffdf6; --low: #fbe6b8; color: var(--top); }
+  .name .word:nth-of-type(2) { font-size: calc(var(--name-w) / 6.37); --top: #fff3d6; --low: #f6cd78; }
+  .name .word:nth-of-type(3) { font-size: calc(var(--name-w) / 5.62); --top: #fde6ae; --low: #e3a238; }
+  /* the shadow is its own layer: it would show through letters that are filled with a gradient */
+  .name .word::before { content: attr(data-w); position: absolute; left: 0; top: 0; z-index: -1; color: transparent; text-shadow: 0 2px 4px rgb(10 5 2 / .55), 0 3px 26px rgb(10 5 2 / .7); }
+  .name .ch {
+    display: inline-block; padding: .06em .05em; margin: -.06em -.05em; color: transparent;
+    background: linear-gradient(105deg, rgb(255 255 255 / 0) 44%, #fff 50%, rgb(255 255 255 / 0) 56%) 130% 0 / 320% 100% no-repeat, linear-gradient(180deg, var(--top) 18%, var(--low) 84%);
+    -webkit-background-clip: text; background-clip: text;
   }
-  .eyebrow::before { content: ""; width: 30px; height: 2px; background: currentColor; flex: none; }
-  .ml-name { margin: 0; font-family: var(--ml); font-weight: 800; font-size: clamp(1.25rem, 2.1vw, 1.7rem); line-height: 1.5; color: var(--gold-light); text-shadow: 0 1px 16px rgb(0 0 0 / .5); }
-  .name {
-    margin: 0; font-family: var(--display); font-weight: 400;
-    font-size: clamp(2.55rem, 6.2vw, 5.6rem); line-height: .98; color: var(--milk);
-    text-wrap: balance; text-shadow: 0 2px 30px rgb(0 0 0 / .5);
+  .hero { overflow-x: clip; }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .hero .col { animation: leave linear both; animation-timeline: scroll(root); animation-range: 8vh 74vh; }
+      .name .word { animation: part linear both; animation-timeline: scroll(root); animation-range: 0vh 80vh; --part: -9%; }
+      .name .word:nth-of-type(2) { --part: 8%; }
+      .name .word:nth-of-type(3) { --part: -5%; }
+    }
   }
-  .name .word { display: inline-block; white-space: nowrap; }
-  .name .accent { color: var(--gold-light); }
-  .name .ch { display: inline-block; }
+  @keyframes leave { to { opacity: 0; transform: translateY(13vh); } }
+  @keyframes part { to { transform: translateX(var(--part)); } }
+  /* four tanpura strings under the name; see "the strings" in the script */
+  .strings { display: block; width: var(--name-w); height: 34px; margin: -2px 0 -4px; touch-action: pan-y; }
   .lede { margin: 2px 0 0; max-width: 34ch; font-size: clamp(1.04rem, 1.5vw, 1.25rem); line-height: 1.55; color: rgb(255 248 236 / .92); text-shadow: 0 1px 14px rgb(0 0 0 / .55); }
   .today {
     margin: 4px 0 0; display: inline-flex; flex-wrap: wrap; gap: 2px 14px; align-self: flex-start;
@@ -154,7 +197,8 @@
   .offer:hover { background: var(--kumkum-deep); }
   .offer:active { transform: translateY(1px); }
   .offer:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
-  .welcome { margin: 0 0 -4px; font-size: 1rem; font-weight: 700; color: rgb(255 248 236 / .86); text-shadow: 0 1px 12px rgb(0 0 0 / .5); }
+  .welcome { margin: 0 0 -2px; font-size: 1.06rem; font-weight: 700; color: rgb(255 248 236 / .86); text-shadow: 0 1px 12px rgb(0 0 0 / .5); }
+  .welcome [lang="ml"] { margin-right: .4em; font-family: var(--ml); font-weight: 600; color: var(--gold-light); }
   .fest {
     margin: 4px 0 0; align-self: flex-start; display: grid; gap: 2px;
     padding: 10px 15px; border-radius: 12px; border: 1px solid rgb(243 199 110 / .35);
@@ -162,21 +206,30 @@
   }
   .fest p { margin: 0; }
   .fest-name { font-size: .92rem; font-weight: 700; color: var(--gold-light); }
-  .fest-name [lang="ml"] { font-family: var(--ml); font-weight: 600; margin-right: .45em; }
   .fest-when { font-size: 1.06rem; color: rgb(255 248 236 / .85); font-variant-numeric: tabular-nums; }
   .fest-when b { color: var(--milk); white-space: nowrap; }
   .join {
     display: inline-flex; align-items: center; white-space: nowrap;
     padding: .7em 1.25em; border-radius: 999px; background: var(--milk); color: var(--kumkum-deep);
-    font-weight: 700; text-decoration: none; transition: background-color .15s ease; box-shadow: 0 6px 20px rgb(0 0 0 / .3);
+    font-weight: 700; line-height: 1.2; text-decoration: none; transition: background-color .15s ease; box-shadow: 0 6px 20px rgb(0 0 0 / .3);
   }
   .join:hover { background: #fff; }
+  .join, .offer, .btn { position: relative; overflow: hidden; }
+  :is(.join, .offer, .btn)::after { content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-101%); background: linear-gradient(105deg, rgb(255 255 255 / 0) 32%, rgb(255 244 214 / .5) 50%, rgb(255 255 255 / 0) 68%); }
+  .join::after { background: linear-gradient(105deg, rgb(230 176 74 / 0) 32%, rgb(230 176 74 / .6) 50%, rgb(230 176 74 / 0) 68%); }
+  .col.glint .join::after { animation: slide 1s ease-in-out .9s; }
+  @media (hover: hover) { :is(.join, .offer, .btn):hover::after { animation: slide .75s ease-out; } }
+  @keyframes slide { to { transform: translateX(101%); } }
   .join:active { transform: translateY(1px); }
   .join:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
-  .hint { margin: 0; font-size: .9rem; color: rgb(255 248 236 / .75); text-shadow: 0 1px 10px rgb(0 0 0 / .6); }
 
   .js .hero :is(.ch, .fx) { animation: rise .9s cubic-bezier(.2, .8, .2, 1.12) backwards; }
   .js .hero .ch { animation-delay: calc(200ms + var(--i) * 38ms); }
+  .js .hero .word::before { animation: fadeUp .9s ease-out 1.2s backwards; }
+  /* once the letters have landed: now and then a glint runs across the gold */
+  .js .hero .name.landed .ch { animation: none; }
+  .js .hero .name.landed.glint .ch { animation: glint .8s linear calc(var(--x) * 900ms) backwards; }
+  @keyframes glint { from { background-position: 130% 0, 0 0; } to { background-position: -30% 0, 0 0; } }
   .js .hero .fx { animation-name: fadeUp; animation-duration: .8s; animation-timing-function: ease-out; animation-delay: var(--d, 700ms); }
   @keyframes rise {
     from { opacity: 0; transform: translateY(.6em) rotate(9deg) scale(.92); filter: blur(6px); }
@@ -185,10 +238,33 @@
   }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
+  /* ---------- the name at the top of the page, after the welcome ---------- */
+  .bar {
+    position: fixed; z-index: 4; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    padding: calc(8px + env(safe-area-inset-top, 0px)) max(18px, env(safe-area-inset-right, 0px)) 14px max(18px, env(safe-area-inset-left, 0px));
+    background: rgb(20 13 9 / .94); color: var(--milk); box-shadow: 0 10px 30px rgb(0 0 0 / .35);
+    transform: translateY(-110%); visibility: hidden; transition: transform .45s cubic-bezier(.2, .8, .2, 1), visibility 0s .45s;
+  }
+  .bar.show { transform: none; visibility: visible; transition-delay: 0s; }
+  .bar a { color: inherit; text-decoration: none; }
+  .bar a:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; border-radius: 4px; }
+  .bar-name { display: flex; align-items: center; gap: 10px; min-width: 0; font-family: var(--display); font-size: min(1.16rem, calc((100vw - 84px) / 19.4)); line-height: 1.1; white-space: nowrap; }
+  .bar .bar-name { color: var(--gold-light); }
+  .bar-name img { flex: none; width: 32px; height: 32px; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--gold); }
+  .bar-name span { background: linear-gradient(180deg, #fff0c8 15%, #eebd5c 85%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .bar-nav { position: relative; display: none; gap: 4px; }
+  .pill { position: absolute; left: 0; top: 0; width: 100px; height: 100%; border-radius: 999px; background: linear-gradient(180deg, #ffe6a8, var(--gold)); opacity: 0; transform-origin: 0 50%; transition: transform .5s cubic-bezier(.3, .9, .25, 1), width .5s cubic-bezier(.3, .9, .25, 1), opacity .25s ease; }
+  .bar-nav a { position: relative; padding: 6px 12px; border-radius: 999px; font-size: .95rem; font-weight: 700; line-height: 1.2; color: rgb(255 248 236 / .78); transition: color .15s ease, background-color .15s ease; }
+  .bar-nav a:hover { color: var(--milk); background: rgb(243 199 110 / .14); }
+  .bar-nav a[aria-current] { color: var(--ink); background: none; }
+  @media (min-width: 1040px) { .bar-nav { display: flex; } }
+  /* the kasavu border along its foot is woven as you read down the page */
+  .bar-line { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; overflow: hidden; background: rgb(243 199 110 / .16); }
+  .bar-line i { display: block; height: 100%; background: repeating-linear-gradient(90deg, var(--gold) 0 12px, var(--gold-deep) 12px 14px); transform: translateX(-100%); will-change: transform; }
+
   .panel { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding-block: 12vh; }
   .card {
     position: relative; background: var(--paper);
-    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
     padding: 34px clamp(20px, 3vw, 36px) 30px; border-radius: 6px;
     box-shadow: 0 24px 60px rgb(0 0 0 / .4), 0 2px 6px rgb(0 0 0 / .18);
     display: flex; flex-direction: column; gap: 14px;
@@ -240,15 +316,49 @@
   @keyframes glow { 0%, 100% { box-shadow: 0 0 0 0 rgb(230 176 74 / 0); } 50% { box-shadow: 0 0 0 7px rgb(230 176 74 / .38); } }
   .linkish { border: 0; padding: 0; background: none; font: inherit; font-weight: 700; color: var(--kumkum-deep); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
-  /* ---------- livelier: each card rises into place as you reach it ---------- */
-  .js .reveal { opacity: 0; transform: translateY(34px); transition: opacity .7s ease, transform .9s cubic-bezier(.2, .8, .2, 1); }
-  .js .reveal.in { opacity: 1; transform: none; }
+  /* ---------- each card unrolls like a mundu: the kasavu border runs across, then the cloth drops from it ---------- */
+  .js .reveal { clip-path: inset(0 100% calc(100% - 12px) 0); }
+  .js .reveal.in { clip-path: none; transform-origin: 50% 0; animation: unfurl 1.35s backwards; }
+  @media (min-width: 861px) { .js .reveal.in { animation: unfurl 1.35s backwards, swing 2.4s ease-in-out .45s backwards; } }
+  /* the cloth has weight: it swings from its border and settles, darker while it's turned away from the light */
+  @keyframes swing {
+    0% { transform: perspective(1500px) rotateX(-7deg); } 32% { transform: perspective(1500px) rotateX(3deg); }
+    60% { transform: perspective(1500px) rotateX(-1.3deg); } 82% { transform: perspective(1500px) rotateX(.4deg); } 100% { transform: perspective(1500px) rotateX(0); }
+  }
+  .card::after { content: ""; position: absolute; inset: 0 0 auto; height: min(100%, 110vh); border-radius: inherit; pointer-events: none; opacity: 0; background: linear-gradient(180deg, rgb(70 34 10 / 0), rgb(70 34 10 / .5) 70%); }
+  .js .in.card::after { animation: shade 2.2s ease-in-out .45s backwards; }
+  @keyframes shade { 0% { opacity: 1; } 32% { opacity: 0; } 60% { opacity: .3; } 100% { opacity: 0; } }
+  /* a gold edge runs across and uncovers the heading. Only the cover moves: gold-filled letters here made scrolling three times slower. */
+  .card h2 { position: relative; overflow: hidden; }
+  .card h2::after {
+    content: ""; position: absolute; inset: 0 0 0 -90px; transform: translateX(103%);
+    background: linear-gradient(90deg, rgb(230 176 74 / 0) 0, rgb(230 176 74 / .75) 52px, #fff3cf 66px, var(--paper) 90px);
+  }
+  .js .in h2::after { animation: gild 1.15s cubic-bezier(.5, .05, .3, 1) .62s backwards; }
+  @keyframes gild { from { transform: none; } }
+  @keyframes unfurl {
+    0% { clip-path: inset(0 100% calc(100% - 12px) 0); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+    38% { clip-path: inset(0 0 calc(100% - 12px) 0); animation-timing-function: cubic-bezier(.3, .1, .15, 1); }
+    100% { clip-path: inset(-20px -70px -100px -70px); }
+  }
+  .js .in :is(.facts div, ol.day li) { animation: settle .6s cubic-bezier(.2, .8, .2, 1) calc(760ms + var(--n, 0) * 90ms) backwards; }
+  .js .in :is(.facts div, ol.day li):nth-child(2) { --n: 1; }
+  .js .in :is(.facts div, ol.day li):nth-child(3) { --n: 2; }
+  .js .in :is(.facts div, ol.day li):nth-child(n + 4) { --n: 3; }
+  @keyframes settle { from { opacity: 0; transform: translateY(-12px); } }
+
+  .away .glow, .away .live-dot, .hero.away .brand::before { animation: none; }
+  .hero.away .col, .hero.away .name .word { animation: none; visibility: hidden; }
 
   .fest-count { font-size: .9rem; color: rgb(255 248 236 / .78); font-variant-numeric: tabular-nums; }
   .fest-count b { color: var(--gold-light); font-weight: 700; }
+  .dg { position: relative; display: inline-block; clip-path: inset(0 -1px); }
+  .dg > * { display: inline-block; font-style: normal; }
+  .dg > i { position: absolute; left: 0; top: 0; }
 
   /* how many turns are left, as a filling lamp-wick bar */
   .meter { display: grid; gap: 7px; padding: 13px 15px; border-radius: 4px; background: rgb(230 176 74 / .14); }
+  html:not(.js) .meter { display: none; }     /* the count needs the script */
   .meter-top { color: var(--ink); font-variant-numeric: tabular-nums; }
   .meter-top b { font-family: var(--display); font-weight: 400; font-size: 1.7rem; line-height: 1; color: var(--kumkum); margin-right: .15em; }
   .meter-bar { height: 10px; border-radius: 99px; background: rgb(168 120 40 / .2); overflow: hidden; }
@@ -319,20 +429,36 @@
   .pass-actions .pa-quiet { border-color: transparent; padding-inline: .5em; font-weight: 400; color: rgb(255 248 236 / .72); text-decoration: underline; text-underline-offset: 3px; }
   .pass-actions .pa-quiet:hover { background: none; color: var(--cream); }
   .pass-stamp {
-    position: absolute; right: 14px; top: 64px; padding: 3px 10px; border: 2.5px solid #7fd08f; border-radius: 6px;
+    position: absolute; right: 14px; top: 92px; padding: 3px 10px; border: 2.5px solid #7fd08f; border-radius: 6px;
     color: #7fd08f; font-weight: 700; font-size: .9rem; letter-spacing: .14em; text-transform: uppercase; transform: rotate(-11deg); opacity: .9;
   }
-  .pass.new { animation: passIn .75s cubic-bezier(.2, .8, .2, 1.1) both; }
-  .pass.new .pass-stamp { animation: stamp .45s cubic-bezier(.3, 0, .3, 1) .6s both; }
-  @keyframes passIn { from { opacity: 0; transform: translateY(22px) scale(.95) rotate(-1.5deg); } to { opacity: 1; transform: none; } }
+  .card .pass .pass-app { font-family: var(--display); font-size: min(1.3rem, calc((100vw - 118px) / 19.2)); line-height: 1.15; color: var(--gold-light); }
+  .pass.new::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(100%);
+    background: linear-gradient(105deg, rgb(255 236 190 / 0) 40%, rgb(255 236 190 / .34) 50%, rgb(255 236 190 / 0) 60%); animation: sheen 1.1s ease-in-out 1s backwards;
+  }
+  @keyframes sheen { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+  .foil {
+    position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+    background: linear-gradient(112deg, rgb(120 62 20 / 0) 38%, rgb(150 82 30 / .7) 45%, rgb(232 170 84 / .55) 50%, rgb(140 66 34 / .7) 56%, rgb(120 50 24 / 0) 63%) calc(var(--foil, .04) * 100%) 0 / 260% 100% no-repeat;
+  }
+  .pass { transform: perspective(1100px) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)); transition: transform .25s ease-out; }
+  .pass.new { animation: passIn 1.05s cubic-bezier(.2, .75, .2, 1) backwards; }
+  .pass.new .pass-stamp { animation: stamp .45s cubic-bezier(.3, 0, .3, 1) .95s both; }
+  @keyframes passIn {
+    0% { opacity: 0; transform: perspective(1100px) translateY(30px) rotateY(-96deg) scale(.9); } 30% { opacity: 1; }
+    62% { transform: perspective(1100px) rotateY(9deg) scale(1.01); } 100% { transform: perspective(1100px) rotateY(0); }
+  }
   @keyframes stamp { from { opacity: 0; transform: rotate(-11deg) scale(2.4); } 70% { opacity: 1; transform: rotate(-11deg) scale(.94); } to { opacity: .9; transform: rotate(-11deg) scale(1); } }
 
   /* ---------- the timetable ---------- */
-  .day-tabs { display: flex; gap: 8px; margin: 0 -4px; padding: 4px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .day-tabs { position: relative; display: flex; gap: 8px; margin: 0 -4px; padding: 4px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
   .day-tabs::-webkit-scrollbar { display: none; }
   .day-tabs.more { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); }
+  .glider { position: absolute; z-index: 0; border-radius: 12px; background: var(--kumkum); pointer-events: none; }
+  .day-tabs.gliding .day-tab[aria-selected="true"] { background: transparent; border-color: transparent; transition: none; }
   .day-tab {
-    flex: none; scroll-snap-align: start; display: grid; justify-items: center; gap: 1px; min-width: 62px; padding: 7px 8px 6px;
+    position: relative; z-index: 1; flex: none; scroll-snap-align: start; display: grid; justify-items: center; gap: 1px; min-width: 62px; padding: 7px 8px 6px;
     border-radius: 12px; border: 1.5px solid rgb(168 120 40 / .45); background: var(--milk); color: var(--ink);
     font: inherit; line-height: 1.15; cursor: pointer; transition: background-color .15s ease, transform .15s ease;
   }
@@ -362,6 +488,9 @@
   .slots tr.mine td:first-child { box-shadow: inset 4px 0 0 var(--kumkum); padding-left: 10px; }
   .slots tr.brk td { padding: 8px; text-align: center; font-size: .84rem; letter-spacing: .06em; color: var(--ink-soft); background: rgb(168 120 40 / .1); }
   .slots tr.flash td { animation: flash 1.6s ease; }
+  /* choosing another day deals its turns out from the top */
+  .slots tbody.deal tr { animation: deal .42s cubic-bezier(.2, .8, .2, 1) calc(var(--r, 0) * 22ms) backwards; }
+  @keyframes deal { from { opacity: 0; transform: translateX(18px); } }
   @keyframes flash { 0%, 35% { background: rgb(230 176 74 / .75); } 100% { background: rgb(230 176 74 / .3); } }
   .take {
     padding: .38em .85em; border-radius: 999px; border: 1.5px solid var(--kumkum); background: transparent;
@@ -447,6 +576,11 @@
   .finale { min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; }
   .finale .col { padding-bottom: max(40px, 8svh); display: flex; flex-direction: column; gap: 8px; }
   .finale .ml-big { margin: 0; font-family: var(--ml); font-weight: 800; font-size: clamp(2.4rem, 6vw, 4.6rem); line-height: 1.3; color: var(--gold-light); text-shadow: 0 2px 26px rgb(0 0 0 / .55); }
+  .js .finale .col > * { opacity: 0; }
+  .js .finale.in .col > * { opacity: 1; animation: fadeUp .9s ease-out .35s backwards; }
+  .js .finale.in .col > .share-btn { animation-delay: .6s; }
+  .js .finale.in .col > .ml-big { transform-origin: 0 60%; animation: dawn 1.6s ease-out backwards; }
+  @keyframes dawn { from { opacity: 0; transform: scale(.94); filter: blur(8px) brightness(2); } to { opacity: 1; transform: none; filter: none; } }
   .finale p { margin: 0; max-width: 34ch; font-size: 1.12rem; color: rgb(255 248 236 / .92); text-shadow: 0 1px 14px rgb(0 0 0 / .6); }
 
   .foot { position: relative; z-index: 1; background: var(--cream); }
@@ -466,10 +600,14 @@
   .foot-brand span { font-size: .85rem; color: var(--ink-soft); }
 
   @media (min-aspect-ratio: 1/1) {
-    .hero { align-items: center; }
+    .hero { align-items: center; padding-top: 92px; padding-bottom: 20px; }   /* room for the emblem above the words */
     .hero .col { padding-bottom: 0; }
     .finale { align-items: center; }
     .finale .col { padding-bottom: 0; }
+  }
+  @media (min-aspect-ratio: 1/1) and (max-height: 720px) {
+    :root { --name-w: min(100vw - 36px, 580px, 70vh); }
+    .hero .ml-name { display: none; }
   }
   @media (max-width: 860px) {
     .col { margin-left: 0; }
@@ -477,20 +615,27 @@
     .facts { grid-template-columns: minmax(0, 1fr); }
     .foot-in { grid-template-columns: minmax(0, 1fr); }
   }
-  /* phones: keep the idol and its frame clear of the words. The place is in the Malayalam name, today's
-     sunset is in the timings card, and the Offer button stands in for the tap hint. */
-  @media (max-aspect-ratio: 1/1) and (max-width: 600px) {
-    .eyebrow, .today, .hint { display: none; }
-    .ml-name { font-size: min(1.05rem, 4.5vw); white-space: nowrap; }
-    .offer .ml { display: none; }
-    .offer, .join { padding: .65em 1.05em; font-size: .95rem; }
-    .fest-when { font-size: 1rem; }
+  /* phones: the name gets the full width, and stays clear of the idol and its frame */
+  @media (max-aspect-ratio: 1/1) {
+    :root { --name-w: min(100vw - 36px, 580px, 48vh); }
+    @supports (height: 1svh) { :root { --name-w: min(100vw - 36px, 580px, 48svh); } }
   }
-  @media (max-aspect-ratio: 1/1) and (max-height: 720px) {
-    .hero .col { gap: 7px; }
-    .eyebrow, .today, .ml-name, .hint { display: none; }
-    .name { font-size: 2.3rem; }
-    .lede { font-size: .98rem; }
+  @media (max-aspect-ratio: 1/1) and (max-width: 600px) {
+    .hero .col { gap: 7px; padding-bottom: max(20px, env(safe-area-inset-bottom, 0px)); }
+    .fest-name, .offer .ml { display: none; }
+    .fest { margin-top: 2px; padding: 8px 13px; }
+    .fest-when { font-size: min(1rem, 4.1vw); }
+    .where { font-size: min(1rem, 4.1vw); white-space: nowrap; }
+    .offer, .join { padding: .72em 1.1em; font-size: .97rem; }
+    .strings { height: 28px; }
+  }
+  @media (max-aspect-ratio: 1/1) and (max-height: 800px) {
+    .hero .ml-name { display: none; }
+    .hero .col { gap: 6px; padding-bottom: max(16px, env(safe-area-inset-bottom, 0px)); }
+  }
+  @media (max-aspect-ratio: 1/1) and (max-height: 650px) {
+    .hero .where { display: none; }
+    .strings { height: 22px; }
   }
   @media (max-width: 600px) {
     .sheet { margin: auto auto max(12px, env(safe-area-inset-bottom, 0px)); }
@@ -510,14 +655,19 @@
     .day li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .js .reveal, .js .fun tr > * { opacity: 1; transform: none; transition: none; animation: none !important; }
+    .js .reveal, .js .fun tr > *, .js .finale .col > * { opacity: 1; transform: none; clip-path: none; transition: none; animation: none !important; }
+    .js .in :is(.facts div, ol.day li), .slots tbody.deal tr, .js .hero .word::before { animation: none !important; }
+    .js .dusk, .pass.new::after, .foil, #living { display: none; }
+    .js .in h2::after, .js .in.card::after, .brand::before, .col.glint .join::after, :is(.join, .offer, .btn):hover::after { animation: none !important; }
+    .pill, .pass { transition: none; }
+    .bar { transition: none; }
     .glow, .fab.show::after, .pass.new, .pass.new .pass-stamp, .slots tr.flash td { animation: none !important; }
     .fab { transition: none; }
     .js .hero :is(.ch, .fx) { animation: none !important; }
     .js #photo { transition: none; }
     .cam, .sun { animation: none !important; }
     #fx { display: none; }
-    .offer, .hint { display: none; }
+    .offer { display: none; }
     html { scroll-behavior: auto; }
   }
 </style>
@@ -528,29 +678,41 @@
   <div class="backdrop"></div>
   <div class="cam">
     <img id="photo" src="media/aarattu-1280.jpg" srcset="media/aarattu-1280.jpg 1280w, media/aarattu-2244.jpg 2244w" sizes="(min-aspect-ratio: 1/1) 80vh, 80vh" width="2244" height="2808" alt="" decoding="async" fetchpriority="high">
+    <canvas id="living"></canvas>
     <div class="sun"></div>
     <canvas id="fx"></canvas>
     <canvas id="leaves"></canvas>
   </div>
+  <div class="dusk"></div>
   <div class="scrim"></div>
 </div>
 
-<main>
+<!-- once the welcome has scrolled away, the name stays at the top -->
+<div class="bar" id="bar" inert>
+  <a class="bar-name" href="#top"><img src="media/elephant-128.webp" width="32" height="32" alt=""><span>THIRUVARPPU SREEKRISHNA GANASABHA</span></a>
+  <nav class="bar-nav" aria-label="On this page">
+    <i class="pill" aria-hidden="true"></i><a href="#programme">Programme</a><a href="#book">Book</a><a href="#times">Timetable</a><a href="#facts">Fun facts</a><a href="#timings">Pooja times</a><a href="#visit">Getting there</a>
+  </nav>
+  <span class="bar-line" aria-hidden="true"><i id="bar-fill"></i></span>
+</div>
+
+<main id="top">
   <header class="hero wrap">
     <div class="brand fx" style="--d: 500ms">
       <img class="emblem" src="media/elephant-128.webp" width="52" height="52" alt="">
     </div>
     <div class="col">
-      <p class="eyebrow fx" style="--d: 900ms">Thiruvarppu · Kottayam · Kerala</p>
-      <p class="ml-name fx" lang="ml" style="--d: 120ms">തിരുവാർപ്പ് ക്ഷേത്രത്തിലേക്ക് സ്വാഗതം</p>
-      <p class="welcome fx" style="--d: 160ms">Welcome to</p>
-      <h1 class="name" id="name" aria-label="Welcome to Thiruvarppu Sree Krishna Temple"><span class="word">Thiruvarppu</span> <span class="word accent">Sree Krishna</span> <span class="word">Temple</span></h1>
-      <div class="fest fx" style="--d: 1050ms">
-        <p class="fest-name"><span lang="ml">ഗാനസഭ</span> Ganasabha 2027</p>
-        <p class="fest-when"><b>15 to 24 April</b> · <b>6 am to 9 pm</b> daily</p>
+      <p class="welcome fx" style="--d: 160ms"><span lang="ml">സ്വാഗതം</span> Welcome to</p>
+      <h1 class="name" id="name" aria-label="Thiruvarppu Sreekrishna Ganasabha"><span class="word">THIRUVARPPU</span> <span class="word">SREEKRISHNA</span> <span class="word">GANASABHA</span></h1>
+      <canvas class="strings" id="strings" aria-hidden="true"></canvas>
+      <p class="ml-name fx" lang="ml" style="--d: 1500ms">തിരുവാർപ്പ് ശ്രീകൃഷ്ണ ഗാനസഭ</p>
+      <p class="where fx" style="--d: 1600ms">at Thiruvarppu Sree Krishna Temple, Kottayam</p>
+      <div class="fest fx" style="--d: 1750ms">
+        <p class="fest-name">Ten days of Carnatic classical music</p>
+        <p class="fest-when"><b>15 to 24 April 2027</b>, <b>6 am to 9 pm</b></p>
         <p class="fest-count" id="count" aria-live="off"></p>
       </div>
-      <div class="actions fx" style="--d: 1300ms">
+      <div class="actions fx" style="--d: 1900ms">
         <a class="join" href="#book">Book your turn</a>
         <button class="offer" id="offer" type="button">Offer betel leaves <span class="ml" lang="ml">വെറ്റില</span></button>
       </div>
@@ -572,9 +734,9 @@
         <div class="meter-bar"><span id="meter-fill"></span></div>
       </div>
       <ol class="day">
-        <li><span class="t">6:00 am to 12 noon</span><span class="what"><b>Morning session</b>Twelve turns, back to back, in the order they were booked.</span></li>
-        <li><span class="t">12 noon to 4:00 pm</span><span class="what"><b>Break</b>No turns on the stage.</span></li>
-        <li><span class="t">4:00 pm to 9:00 pm</span><span class="what"><b>Evening session</b>Ten turns. The last one starts at 8:30 pm.</span></li>
+        <li><span class="t">6:00&nbsp;am to 12&nbsp;noon</span><span class="what"><b>Morning session</b>Twelve turns, back to back, in the order they were booked.</span></li>
+        <li><span class="t">12&nbsp;noon to 4:00&nbsp;pm</span><span class="what"><b>Break</b>No turns on the stage.</span></li>
+        <li><span class="t">4:00&nbsp;pm to 9:00&nbsp;pm</span><span class="what"><b>Evening session</b>Ten turns. The last one starts at 8:30 pm.</span></li>
       </ol>
       <a class="btn glow" href="#book">Book your turn</a>
       <p class="sample">These dates, times and bookings are a test for now. The confirmed programme will replace them.</p>
@@ -743,7 +905,7 @@
   <div class="foot-in">
     <div class="foot-brand">
       <img src="media/elephant-128.webp" width="60" height="60" alt="" loading="lazy" decoding="async">
-      <p><b>Thiruvarppu Sree Krishna Temple</b><span>Ganasabha 2027 · Thiruvarppu, Kottayam, Kerala</span></p>
+      <p><b>THIRUVARPPU SREEKRISHNA GANASABHA</b><span>15 to 24 April 2027, Thiruvarppu Sree Krishna Temple, Kottayam, Kerala</span></p>
     </div>
     <div>
       <h3>About this page</h3>
@@ -752,7 +914,7 @@
     </div>
     <div>
       <h3>Pictures</h3>
-      <p>Elephant carrying the deity: <a href="https://commons.wikimedia.org/wiki/File:Aarattu_procession_elephant_carrying_deity,_Kerala_,_India.jpg">Aarattu procession elephant carrying deity, Kerala, India</a> by Aexthetic, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via Wikimedia Commons. It shows an aarattu procession in Kerala, not this temple's own.</p>
+      <p>Elephant carrying the deity: <a href="https://commons.wikimedia.org/wiki/File:Aarattu_procession_elephant_carrying_deity,_Kerala_,_India.jpg">Aarattu procession elephant carrying deity, Kerala, India</a> by Aexthetic, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via Wikimedia Commons. It shows an aarattu procession in Kerala, not this temple's own. Changed here: it is animated, with depth, moving ears, umbrella and cloth, and added light.</p>
       <p>Betel leaves: cut out of photographs by <a href="https://commons.wikimedia.org/wiki/File:Betel_leaf_(In_Sinhalese_-_Bulath_Kola).jpg">Wajira</a> (CC BY-SA 4.0) and <a href="https://commons.wikimedia.org/wiki/File:(piper_betle)_Betel_leaf_at_Bandlaguda_03.JPG">Adityamadhav83</a> (CC BY-SA 3.0), and <a href="https://commons.wikimedia.org/wiki/File:Piper_betle_leaf.jpg">one in the public domain</a>, via Wikimedia Commons. Recoloured and blurred; the cut-outs are shared under CC BY-SA 4.0.</p>
       <p>Temple photograph: <a href="https://commons.wikimedia.org/wiki/File:Thiruvarppu_Sreekrishnaswamy_Temple.jpg">Thiruvarppu Sreekrishnaswamy Temple</a> by Vis M, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via Wikimedia Commons.</p>
     </div>
@@ -769,16 +931,109 @@
   $('name').querySelectorAll('.word').forEach((w) => {
     const txt = w.textContent;
     w.textContent = '';
+    w.dataset.w = txt;                        // the CSS draws the shadow from this
     w.setAttribute('aria-hidden', 'true');
     for (const c of txt) {
       const s = document.createElement('span');
       s.className = 'ch';
       s.textContent = c === ' ' ? ' ' : c;   // a plain space would collapse inside its inline-block
       s.style.setProperty('--i', ci++);
+      s.style.setProperty('--x', (w.childElementCount / txt.length).toFixed(3));   // how far along its line, so a glint crosses all three together
       w.appendChild(s);
     }
     ci++;
   });
+
+  /* ---------- the strings: four tanpura strings under the name ----------
+     Each moves the way a real string does: plucked at a point, it rings in its first few harmonics, and the
+     higher ones die away sooner. They ring as the name lands, when a glint crosses the gold, and when you run
+     a finger or the mouse over them. Nothing runs while they're still. */
+  const strings = (() => {
+    const cv = $('strings'), c = cv.getContext('2d');
+    const N = 4, MODES = 7, GAUGE = [1.1, 1.3, 1.3, 1.9], METAL = ['255,246,226', '255,236,196', '250,214,138', '233,170,72'];
+    const amp = Array.from({ length: N }, () => new Array(MODES).fill(0)), age = new Array(N).fill(0);
+    let w = 0, hgt = 0, d = 1, raf = 0, last = 0, stringing = false, drawn = reduce ? 1 : 0;   // drawn: how far they've been strung, left to right
+    const yOf = (s) => hgt * (0.2 + 0.2 * s);
+    const loudness = (s) => amp[s].map((a, i) => a * Math.exp(-age[s] * (0.9 + 0.3 * (i + 1) ** 2)));
+    const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    function pluck(s, at, power = 1) {
+      if (reduce || !w) return;
+      const x = Math.min(0.94, Math.max(0.06, at)), a = power * hgt * 0.17, left = loudness(s);
+      for (let n = 1; n <= MODES; n++) amp[s][n - 1] = left[n - 1] * 0.4 + (2 * a * Math.sin(n * Math.PI * x)) / (n * n * Math.PI * Math.PI * x * (1 - x));
+      age[s] = 0;
+      kick();
+    }
+    function paint() {
+      c.setTransform(d, 0, 0, d, 0, 0);
+      c.clearRect(0, 0, w, hgt);
+      c.lineCap = 'round';
+      const end = w * drawn, stepX = Math.max(4, w / 90);
+      let ringing = false;
+      if (end <= 0) return ringing;
+      for (let s = 0; s < N; s++) {
+        const y0 = yOf(s), loud = loudness(s), moving = loud.some((a) => Math.abs(a) > 0.12), f = 2 * Math.PI * (6.5 - s * 0.6);
+        ringing = ringing || moving;
+        // a moving string is a blur to the eye: draw where it is, and fainter where it just was
+        for (const [back, alpha] of moving ? [[0.034, 0.16], [0.023, 0.24], [0.011, 0.36], [0, 0.95]] : [[0, 0.95]]) {
+          const t = Math.max(0, age[s] - back);
+          c.beginPath(); c.moveTo(0, y0);
+          if (moving) {
+            for (let x = stepX; x < end; x += stepX) {
+              let y = 0;
+              for (let n = 1; n <= MODES; n++) y += loud[n - 1] * Math.sin((n * Math.PI * x) / w) * Math.cos(f * n * t);
+              c.lineTo(x, y0 + y);
+            }
+          }
+          c.lineTo(end, y0);
+          c.strokeStyle = `rgba(${METAL[s]},${alpha})`; c.lineWidth = GAUGE[s]; c.stroke();
+        }
+      }
+      return ringing;
+    }
+    function frame(now) {
+      raf = 0;
+      const dt = last ? Math.min(0.04, (now - last) / 1000) : 0.016;
+      last = now;
+      for (let s = 0; s < N; s++) age[s] += dt;
+      if (stringing) drawn = Math.min(1, drawn + dt / 0.7);
+      if (drawn === 1) stringing = false;
+      if (paint() || stringing) kick(); else last = 0;
+    }
+    function size(bw, bh) {
+      if (!bw || (bw === w && bh === hgt)) return;
+      w = bw; hgt = bh; d = Math.min(2, devicePixelRatio || 1);
+      cv.width = Math.round(w * d); cv.height = Math.round(hgt * d);
+      paint();
+    }
+    if ('ResizeObserver' in window) new ResizeObserver(([en]) => size(en.contentRect.width, en.contentRect.height)).observe(cv);
+    else size(cv.clientWidth, cv.clientHeight);
+    const strum = (x = 0.3, gap = 110, power = 0.9) => { for (let s = 0; s < N; s++) setTimeout(() => pluck(s, x + s * 0.12, power), s * gap); };
+    // a finger or the mouse crossing a string plucks it where it crossed
+    let ly = null;
+    cv.addEventListener('pointermove', (e) => {
+      const y = e.offsetY;
+      if (ly !== null && y !== ly) for (let s = 0; s < N; s++) if ((ly - yOf(s)) * (y - yOf(s)) <= 0) pluck(s, e.offsetX / w);
+      ly = y;
+    });
+    cv.addEventListener('pointerleave', () => { ly = null; });
+    cv.addEventListener('pointerdown', (e) => strum(e.offsetX / w, 60, 1));
+    return { strum, string() { stringing = true; kick(); } };
+  })();
+  // strung as the last letters land, then played; after that, a glint and a soft strum now and then while you're at the top
+  if (!reduce) {
+    const name = $('name');
+    const glint = () => {
+      if (document.hidden || cam[0] > 1.02) return;
+      const col = name.parentElement;
+      for (const el of [name, col]) el.classList.remove('glint');
+      void name.offsetWidth;
+      for (const el of [name, col]) el.classList.add('glint');
+      strings.strum(0.18, 230, 0.5);
+    };
+    setTimeout(() => strings.string(), 950);
+    setTimeout(() => strings.strum(0.2, 130, 1), 1750);
+    setTimeout(() => { name.classList.add('landed'); glint(); setInterval(glint, 9000); }, 3600);
+  }
 
   /* ---------- Kerala calendar and today's sun in Kottayam ---------- */
   const LAT = 9.585, LON = 76.49;
@@ -827,44 +1082,221 @@
   /* ---------- the photo: where it sits on screen ----------
      Everything below works in the photo's own pixels (2244 x 2808), so the leaves land on the idol
      whatever the screen. On phones the photo fills the screen around the idol; on wide screens it
-     stands at the right, full height. Scrolling eases it in toward the idol. */
+     stands at the right, full height. */
   const PW = 2244, PH = 2808;
   const IDOL = { x: 1180, y: 880 };           // the deity's face and chest in the photo
   const MASK = [540, 2060, 1760, 2808];       // the area people-mask.png covers
-  const ZOOM = 0.12;
-  const photo = $('photo'), finale = $('finale');
+  const photo = $('photo'), finale = $('finale'), barFill = $('bar-fill'), stage = document.querySelector('.stage');
   const wideQ = matchMedia('(min-aspect-ratio: 1/1)');
+  const SPARE = 30;                           // photo pixels kept off screen at every edge, so the living photo can shift
   let vw = 0, vh = 0, tallest = 0, lastW = 0, base = { x: 0, y: 0, s: 1 }, R = { x: 0, y: 0, s: 1 };
-  let zoomTarget = 0, zoomShown = 0, zoomDrawn = -1;
+  /* The camera moves round the elephant as you read: each part of the page has its own shot, and scrolling
+     carries you from one to the next. A shot is [how close, the point looked at (photo pixels), how far down the screen it sits]. */
+  const SHOTS = {
+    programme: [1.14, 1180, 900, 0.4], book: [1.34, 1180, 860, 0.4], times: [1.3, 1160, 1720, 0.46], facts: [1.2, 1080, 560, 0.42],
+    timings: [1.36, 1180, 900, 0.42], visit: [1.05, 1180, 1100, 0.42], finale: [1.24, 1180, 900, 0.31],
+  };
+  let home = [1, IDOL.x, IDOL.y, 0.29], cam = home.slice(), camTo = home.slice(), stops = [], pageEnd = 1, camDrawn = false;
+  const clampTo = (v, a, b) => Math.min(Math.max(v, a), b);
   function layout() {
     vw = innerWidth; vh = innerHeight;
     // Phones change height as the address bar slides away. Size the photo to the tallest height seen
     // at this width, so it never jumps while you scroll; the bar just covers a strip of it.
     if (vw !== lastW) { lastW = vw; tallest = 0; }
     tallest = Math.max(tallest, vh);
-    let s, x, y;
-    if (wideQ.matches) {
-      s = vh / PH; x = vw - PW * s; y = 0;
-    } else {
-      s = Math.max(vw / PW, tallest / PH);
-      x = Math.min(0, Math.max(vw - PW * s, vw * 0.5 - IDOL.x * s));
-      y = Math.min(0, Math.max(tallest - PH * s, tallest * 0.33 - IDOL.y * s));
-    }
-    base = { x, y, s };
-    Object.assign(photo.style, { left: `${x}px`, top: `${y}px`, width: `${PW * s}px`, height: `${PH * s}px`, objectFit: 'fill' });
-    zoomDrawn = -1;
+    const wide = wideQ.matches;
+    base.s = (wide ? vh / PH : Math.max(vw / PW, tallest / PH)) * 1.03;
+    home = [1, IDOL.x, IDOL.y, wide ? (IDOL.y * base.s - SPARE * base.s) / vh : tallest < 760 ? 0.25 : 0.29];   // higher on short phones, clear of the name
+    base = framed(home);
+    Object.assign(photo.style, { left: `${base.x}px`, top: `${base.y}px`, width: `${PW * base.s}px`, height: `${PH * base.s}px`, objectFit: 'fill' });
+    camDrawn = false;
   }
-  function applyZoom(t) {
-    const z = 1 + ZOOM * t;
-    const ax = base.x + IDOL.x * base.s, ay = base.y + IDOL.y * base.s;
-    R = { x: ax - (ax - base.x) * z, y: ay - (ay - base.y) * z, s: base.s * z };
-    photo.style.transform = `translate3d(${(R.x - base.x).toFixed(2)}px, ${(R.y - base.y).toFixed(2)}px, 0) scale(${z.toFixed(5)})`;
+  // where the photo sits on screen for a shot
+  function framed([z, fx, fy, ay]) {
+    const wide = wideQ.matches, H = wide ? vh : tallest;
+    if (wide) z = Math.min(z, Math.max(1, (vw * 0.95 - 598 - 90) / ((PW - IDOL.x + 330) * base.s)));   // never so close that the cards cover the idol
+    const s = base.s * z, m = SPARE * s;
+    return {
+      s,
+      x: wide ? vw - PW * s + m : clampTo(vw * 0.5 - fx * s, vw - PW * s + m, -m),
+      y: clampTo(ay * H - fy * s, H - PH * s + m, -m),
+    };
+  }
+  function measureShots() {
+    pageEnd = Math.max(1, finale.offsetTop + finale.offsetHeight - vh);
+    stops = [{ from: -1e9, to: vh * 0.12, shot: home }];
+    for (const id in SHOTS) { const el = $(id), from = el.offsetTop - vh * 0.4; stops.push({ from, to: Math.max(from, el.offsetTop + el.offsetHeight - vh * 0.95), shot: SHOTS[id] }); }
+  }
+  function shotAt(y) {
+    let i = stops.length - 1;
+    while (i > 0 && y < stops[i].from) i--;
+    const a = stops[i], b = stops[i + 1];
+    if (!b || y <= a.to) return a.shot;
+    let k = clampTo((y - a.to) / Math.max(1, b.from - a.to), 0, 1);
+    k = k * k * (3 - 2 * k);
+    return a.shot.map((v, j) => v + (b.shot[j] - v) * k);
+  }
+  function applyCam() {
+    R = framed(cam);
+    camDrawn = true;
+    if (!living.on) photo.style.transform = `translate3d(${(R.x - base.x).toFixed(2)}px, ${(R.y - base.y).toFixed(2)}px, 0) scale(${(R.s / base.s).toFixed(5)})`;
   }
   const readScroll = () => {
-    const end = Math.max(1, finale.offsetTop + finale.offsetHeight - vh);
-    zoomTarget = reduce ? 0 : Math.min(1, Math.max(0, scrollY / end));
+    camTo = reduce ? home : shotAt(scrollY);
+    barFill.style.transform = `translateX(${(clampTo(scrollY / pageEnd, 0, 1) * 100 - 100).toFixed(2)}%)`;
   };
-  const showPhoto = () => photo.classList.add('ready');
+
+  /* ---------- the living photograph ----------
+     One photo, brought to life on the graphics chip. media/living.webp says how far away each part of it is, so
+     when the view shifts (the mouse, a tilt of the phone, or a slow drift by itself) the crowd and the trees
+     slide behind the elephant as they really would. It also marks what moves: the ears flap now and then, the
+     umbrella, the palm and the hem of the cloth stir in the wind, and the gold glitters as the angle changes.
+     The idol is the still point: the betel leaves and the glints are aimed at it. tools/living-map.py builds the map. */
+  const VIEW = { x: 0, y: 0, px: 0, py: 0, aim: 0, lx: IDOL.x, ly: IDOL.y, lit: 0, lamp: 0 };
+  const living = (() => {
+    const self = { on: false, mask: null, draw() {}, size() {} };
+    const cvs = $('living'), map = new Image();
+    if (reduce) return self;
+    let gl = null;
+    try { gl = cvs.getContext('webgl', { alpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' }); } catch (e) { /* no graphics chip to use */ }
+    if (!gl) return self;
+    const FS = `
+      precision highp float;
+      uniform sampler2D photo, map; uniform vec3 R; uniform vec2 cam, res; uniform float t, dpr, wide; uniform vec3 lamp;
+      const vec2 P = vec2(${PW}.0, ${PH}.0);
+      float at(float tile, vec2 p) { vec2 u = clamp(p / P, vec2(.004, .002), vec2(.996, .998)); return texture2D(map, vec2((u.x + tile) / 3.0, u.y)).r; }
+      float hash(vec2 p) { p = fract(p * vec2(123.34, 345.45)); p += dot(p, p + 34.345); return fract(p.x * p.y); }
+      float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
+      // an ear: a few flaps, then a rest
+      float flap(float t) { return (.5 - .5 * cos(t * 2.3)) * (.34 + .66 * smoothstep(-.3, .6, sin(t * .41) + .45 * sin(t * .67 + 1.3))); }
+      void main() {
+        vec2 p = (vec2(gl_FragCoord.x, res.y - gl_FragCoord.y) / dpr - R.xy) / R.z;
+        float d = at(0.0, p);
+        d = at(0.0, p - cam * (d - .66));
+        vec2 q = p - cam * (d - .66);
+        float m = at(1.0, q), hem = at(2.0, q);
+        vec2 mv = vec2(0.0);
+        if (q.y > 1450.0) {                                   // ears: the tip follows a little behind the rest
+          float side = q.x < 1178.0 ? 1.0 : -1.0, f = flap(t + (side < 0.0 ? .3 : 0.0) - m * .45);
+          mv = vec2(side * 60.0, -15.0) * m * f;
+        } else if (q.y > 300.0 && q.x < 905.0) {              // palm
+          mv = vec2(sin(t * .9 + q.y * .006), .5 * cos(t * .7 + q.x * .008)) * 16.0 * m;
+        } else {                                              // umbrella: it leans, and its rim flutters
+          mv = vec2((.6 * sin(t * .8) + .4 * sin(t * 1.37 + 1.0)) * 15.0, sin(t * 2.6 + q.x * .03) * 2.2) * m;
+        }
+        mv += vec2(sin(t * 1.55 + q.x * .0075) * 8.0 + sin(t * 2.3 - q.x * .013) * 3.0, sin(t * 1.9 + q.x * .011) * 4.5) * hem;
+        vec3 c = texture2D(photo, (q - mv) / P).rgb;
+        // gold: small sparks that come and go with the angle, and a slow band of light
+        float gold = smoothstep(.34, .62, c.r) * smoothstep(.10, .30, c.r - c.b) * smoothstep(-.02, .06, c.g - c.b) * (1.0 - smoothstep(.22, .40, c.r - c.g)) * smoothstep(.50, .60, d);
+        float spark = smoothstep(.74, .98, noise(q * .085 + cam * .11 + vec2(t * .22, 0.0)));
+        float band = pow(.5 + .5 * sin(q.x * .0042 + q.y * .0026 - t * .55 + cam.x * .05), 14.0);
+        c += c * vec3(1.25, 1.02, .62) * gold * (spark * 1.5 + band * .8);
+        c *= .94 + .14 * noise(q * .0016 + vec2(t * .045, t * .02));              // thin cloud passing over the sun
+        vec2 s = (q - vec2(1180.0, 880.0)) / vec2(1150.0, 1250.0);                  // sunlight on the idol, swelling and settling
+        c += c * (1.0 - c) * vec3(1.0, .74, .36) * (.30 + .24 * sin(t * .35)) * max(0.0, 1.0 - length(s));
+        vec2 l = q - lamp.xy; c += c * vec3(1.0, .74, .42) * lamp.z * exp(-dot(l, l) / 90000.0);   // a lamp where the mouse is
+        float a = 1.0, x = p.x / P.x;
+        if (wide > .5) a = x < .09 ? max(0.0, x) * 2.222 : x < .19 ? .2 + (x - .09) * 3.5 : x < .29 ? .55 + (x - .19) * 3.1 : min(1.0, .86 + (x - .29) * 1.556);
+        gl_FragColor = vec4(c * a, a);
+      }`;
+    const shader = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+    const texture = (unit, img) => {
+      gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+    };
+    let at = {}, cap = 2, d = 1, last = 0, pace = 33, seen = 0;
+    const stop = () => { self.on = false; stage.classList.remove('living', 'solo'); applyCam(); };
+    self.size = () => {
+      d = Math.min(cap, devicePixelRatio || 1);
+      cvs.width = Math.max(1, Math.round(vw * d)); cvs.height = Math.max(1, Math.round(vh * d));
+      gl.viewport(0, 0, cvs.width, cvs.height);
+    };
+    self.draw = (now) => {
+      if (!self.on || now === last) return;
+      const gap = last ? now - last : 0, dt = Math.min(0.06, gap / 1000), t = now / 1000;
+      last = now;
+      // If this phone or computer can't keep up, draw it less finely; if it still can't, go back to the still photo.
+      if (gap > 4 && gap < 250 && !scrolled) { pace += (gap - pace) * 0.04; if (++seen > 100 && pace > 52) { seen = 0; pace = 33; if (cap > 1) { cap = 1; self.size(); } else { stop(); return; } } }
+      // where you're looking from: a slow drift, plus the mouse or the tilt of the phone
+      const ease = 1 - Math.exp(-dt * 4), hold = 1 - 0.7 * VIEW.aim;
+      VIEW.x += ((0.5 * Math.sin(t * 0.36) + 0.22 * Math.sin(t * 0.61 + 2)) * hold + VIEW.px - VIEW.x) * ease;
+      VIEW.y += (0.4 * Math.sin(t * 0.27 + 1) * hold + VIEW.py - VIEW.y) * ease;
+      VIEW.lit += (VIEW.lamp - VIEW.lit) * ease;
+      gl.uniform3f(at.R, R.x, R.y, R.s);
+      gl.uniform2f(at.cam, clampTo(VIEW.x, -1, 1) * 44, clampTo(VIEW.y, -1, 1) * 24);
+      gl.uniform2f(at.res, cvs.width, cvs.height);
+      gl.uniform1f(at.t, t % 3600); gl.uniform1f(at.dpr, d); gl.uniform1f(at.wide, wideQ.matches ? 1 : 0);
+      gl.uniform3f(at.lamp, VIEW.lx, VIEW.ly, VIEW.lit);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+    cvs.addEventListener('webglcontextlost', (e) => { e.preventDefault(); stop(); });
+    const whole = (img) => (img.complete && img.naturalWidth ? Promise.resolve() : new Promise((ok, no) => { img.addEventListener('load', ok); img.addEventListener('error', no); }));
+    map.src = 'media/living.webp';
+    Promise.all([whole(photo), whole(map)]).then(() => (window.createImageBitmap ? createImageBitmap(photo).catch(() => photo) : photo)).then((img) => {
+      const prog = gl.createProgram();
+      gl.attachShader(prog, shader(gl.VERTEX_SHADER, 'attribute vec2 v; void main() { gl_Position = vec4(v, 0.0, 1.0); }'));
+      gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FS));
+      gl.linkProgram(prog); gl.useProgram(prog);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const v = gl.getAttribLocation(prog, 'v'); gl.enableVertexAttribArray(v); gl.vertexAttribPointer(v, 2, gl.FLOAT, false, 0, 0);
+      for (const n of ['photo', 'map', 'R', 'cam', 'res', 't', 'dpr', 'wide', 'lamp']) at[n] = gl.getUniformLocation(prog, n);
+      texture(0, img); texture(1, map);
+      gl.uniform1i(at.photo, 0); gl.uniform1i(at.map, 1);
+      self.mask = cutout(map);
+      self.on = true;
+      self.size(); self.draw(performance.now());
+      stage.classList.add('living');
+      setTimeout(() => { if (self.on) stage.classList.add('solo'); }, 700);
+      fxKick();
+    }).catch(() => { self.on = false; /* a page opened straight off the disk may not use its own pictures this way: the still photo stays */ });
+    // the elephant and the people as a cut-out, so flowers far away can fall behind them
+    function cutout(img) {
+      const w = Math.round(img.naturalWidth / 3), c = document.createElement('canvas');
+      c.width = w; c.height = img.naturalHeight;
+      const x = c.getContext('2d', { willReadFrequently: true });
+      x.drawImage(img, 0, 0);
+      const px = x.getImageData(0, 0, w, c.height);
+      for (let i = 0; i < px.data.length; i += 4) px.data[i + 3] = clampTo((px.data[i] - 84) * 8, 0, 255);
+      x.putImageData(px, 0, 0);
+      return c;
+    }
+    return self;
+  })();
+  if (!reduce) {
+    // the mouse: the view leans toward it, and it carries a little lamplight
+    addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      VIEW.aim = 1; VIEW.px = (e.clientX / vw - 0.5) * 1.7; VIEW.py = (e.clientY / vh - 0.5) * 1.5;
+      VIEW.lx = (e.clientX - R.x) / R.s; VIEW.ly = (e.clientY - R.y) / R.s;
+      VIEW.lamp = e.target instanceof Element && e.target.closest('.card, .bar, .foot') ? 0 : 0.6;
+    }, { passive: true });
+    document.documentElement.addEventListener('mouseleave', () => { VIEW.aim = 0; VIEW.px = VIEW.py = VIEW.lamp = 0; });
+    // a phone: tilt it. "Level" is however you've been holding it for the last few seconds. (iPhones ask permission for this, so there it just drifts.)
+    const DO = window.DeviceOrientationEvent;
+    if (DO && typeof DO.requestPermission !== 'function') {
+      let g0 = null, b0 = 0;
+      addEventListener('deviceorientation', (e) => {
+        if (e.gamma === null || e.beta === null) return;
+        if (g0 === null) { g0 = e.gamma; b0 = e.beta; }
+        g0 += (e.gamma - g0) * 0.006; b0 += (e.beta - b0) * 0.006;
+        VIEW.aim = 0.6; VIEW.px = clampTo((e.gamma - g0) / 14, -1, 1); VIEW.py = clampTo((e.beta - b0) / 18, -1, 1);
+        if (mine) pass.style.setProperty('--foil', clampTo(0.12 + VIEW.px * 0.8, 0, 1).toFixed(3));
+      }, { passive: true });
+    }
+  }
+  // when the photo has arrived the lights come up on it, and a handful of leaves follows once you can see the idol
+  function firstThrow(tries) {
+    if (sheetReady) toss(vw < 760 ? 34 : 42, 0.55); else if (tries < 20) setTimeout(firstThrow, 300, tries + 1);
+  }
+  const showPhoto = () => {
+    photo.classList.add('ready');
+    if (stage.classList.contains('lit')) return;
+    stage.classList.add('lit');
+    if (!reduce) setTimeout(firstThrow, 2500, 0);
+  };
   if (photo.complete && photo.naturalWidth) showPhoto(); else { photo.addEventListener('load', showPhoto); photo.addEventListener('error', showPhoto); }
 
   /* ---------- betel leaves, thrown from where you stand ----------
@@ -1032,6 +1464,7 @@
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, cv.width, cv.height);
     painted = false;
+    cv.style.visibility = leaves.length ? 'visible' : 'hidden';
     if (!leaves.length || !sheetReady) return;
     leaves.sort((a, b) => b.z - a.z);
     let i = 0;
@@ -1048,16 +1481,23 @@
   }
 
   /* ---------- one loop, running only while something moves ---------- */
+  let scrolled = false;
   function frame(now) {
     raf = 0;
+    if (scrolled) { scrolled = false; readScroll(); }
     const dt = Math.min(1 / 30, last ? (now - last) / 1000 : 1 / 60);
     last = now;
-    zoomShown += (zoomTarget - zoomShown) * (reduce ? 1 : Math.min(1, dt * 8));
-    if (Math.abs(zoomTarget - zoomShown) < 0.0004) zoomShown = zoomTarget;
-    if (zoomShown !== zoomDrawn) { applyZoom(zoomShown); zoomDrawn = zoomShown; }
+    // ease the camera toward its shot
+    const k = reduce ? 1 : 1 - Math.exp(-dt * 5);
+    let moving = false;
+    for (let i = 0; i < 4; i++) {
+      const gap = camTo[i] - cam[i];
+      if (Math.abs(gap) < (i === 1 || i === 2 ? 0.4 : 0.0004)) cam[i] = camTo[i]; else { cam[i] += gap * k; moving = true; }
+    }
+    if (moving || !camDrawn) { applyCam(); living.draw(now); }
     step(dt);
     if (leaves.length || painted) render();
-    if (leaves.length || zoomShown !== zoomTarget) kick(); else last = 0;
+    if (leaves.length || moving) kick(); else last = 0;
   }
   function kick() { if (!raf) raf = requestAnimationFrame(frame); }
 
@@ -1068,18 +1508,20 @@
   const GOLD = '1354,882 1216,936 1336,1002 1120,1074 1198,1122 1246,1176 1204,1236 1522,1320 978,1678 954,1774 1084,852 1030,1014 904,1020 1102,1020 928,1068 1096,1152 1138,1182 1354,1266 1000,1356 1122,1414 1368,1420 1362,1702 1104,1774 996,1822 1236,1978 1224,2152 886,822 1282,876 1072,906 898,984 1336,1038 1456,1122 862,1356 918,1468 1458,1474 1212,1576 1302,1618 1062,1660 1332,1684 1032,1690 1152,1762 1314,1810 1224,2056 1266,2068 1068,2080 1468,894 1228,1086 898,1110 1192,1344 930,1414 972,1564 1338,1588 1062,1594 1404,1654 1254,1708 960,1732 1032,2002 1068,2020 1254,2104 1212,2188'
     .split(' ').map((p) => p.split(',').map(Number));
   const PETALS = [
-    { w: 0.9, h: 2.2, c: [255, 250, 238], s: [206, 196, 172], p: 0.45 },   // jasmine: white, long
+    { w: 0.9, h: 2.2, c: [255, 250, 236], s: [240, 218, 176], p: 0.45 },   // jasmine: white, long
     { w: 1.5, h: 1.5, c: [247, 168, 32], s: [190, 100, 12], p: 0.4 },      // marigold: orange-gold, round
     { w: 1.1, h: 1.2, c: [216, 46, 40], s: [136, 20, 24], p: 0.15 },       // thechi: small and red
   ];
-  const fx = $('fx'), fxc = fx.getContext('2d'), sunEl = document.querySelector('.sun');
+  const fx = $('fx'), fxc = fx.getContext('2d');
   const petals = [], glints = [];
+  const smooth = matchMedia('(hover: hover) and (pointer: fine)').matches;
   let fxW = 0, fxH = 0, fxDpr = 1, fxRaf = 0, fxLast = 0, fxFilled = false;
   function fxSize() {
     fxDpr = Math.min(2, devicePixelRatio || 1);
     fxW = innerWidth; fxH = innerHeight;
     fx.width = Math.round(fxW * fxDpr); fx.height = Math.round(fxH * fxDpr);
-    if (sunEl) { sunEl.style.setProperty('--sx', `${Math.round(base.x + IDOL.x * base.s)}px`); sunEl.style.setProperty('--sy', `${Math.round(base.y + IDOL.y * base.s)}px`); }
+    // where the light falls
+    stage.style.setProperty('--sx', `${Math.round(base.x + IDOL.x * base.s)}px`); stage.style.setProperty('--sy', `${Math.round(base.y + IDOL.y * base.s)}px`);
   }
   function newPetal(fromTop) {
     const r = Math.random(), k = r < PETALS[0].p ? PETALS[0] : r < PETALS[0].p + PETALS[1].p ? PETALS[1] : PETALS[2];
@@ -1092,25 +1534,40 @@
       rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 1.6,
     };
   }
+  // a shower of flowers from above, for a booking and for the end of the page
+  function shower(n = vw < 760 ? 46 : 80) {
+    if (reduce || petals.length > 120) return;
+    for (let i = 0; i < n; i++) { const p = newPetal(true); p.y = -20 - Math.random() * fxH * 0.9; p.vy = p.vy * 1.7 + 60; petals.push(p); }
+    fxKick();
+  }
+  // Each kind of petal is painted once, for each side and each amount of blur, and then reused.
+  const petalPictures = new Map();
+  function petalPicture(k, lit, blur) {
+    const key = `${PETALS.indexOf(k)}${lit}${blur}`;
+    let c = petalPictures.get(key);
+    if (c) return c;
+    c = document.createElement('canvas'); c.width = c.height = 72;
+    const x = c.getContext('2d'), soft = 0.3 + (blur / 4) * 0.65;       // near ones are out of focus
+    const mix = (m) => k.c.map((v, i) => Math.round(v * m + k.s[i] * (1 - m))).join(',');
+    x.translate(36, 36); x.scale(36, 36);
+    const blob = (ox, oy, r, rgb) => {
+      const gr = x.createRadialGradient(ox, oy, 0, ox, oy, r);
+      gr.addColorStop(0, `rgba(${rgb},1)`); gr.addColorStop(Math.max(0.05, 1 - soft), `rgba(${rgb},1)`); gr.addColorStop(1, `rgba(${rgb},0)`);
+      x.fillStyle = gr; x.beginPath(); x.arc(ox, oy, r, 0, 6.2832); x.fill();
+    };
+    blob(0, 0, 1, mix(lit ? 0.55 : 0.38));            // the body, in its own shade, so it shows against bright garlands
+    blob(-0.22, -0.2, 0.68, mix(lit ? 1 : 0.7));      // the side catching the light; the underside is in shade
+    petalPictures.set(key, c);
+    return c;
+  }
   function drawPetal(p, t) {
     const flip = Math.cos(p.spin);                    // turning over in the air
     const w = Math.max(0.6, p.size * p.k.w * 0.5 * (0.25 + 0.75 * Math.abs(flip))), h = Math.max(0.6, p.size * p.k.h * 0.5);
-    const lit = flip > 0 ? 1 : 0.7;                   // the underside is in shade
-    const mix = (m) => p.k.c.map((v, i) => Math.round(v * m + p.k.s[i] * (1 - m))).join(',');
-    const a = (0.95 - p.z * 0.3) * (p.z < 0.12 ? 0.75 : 1);
-    const soft = 0.3 + p.z * 0.65;                    // near ones are out of focus
-    const blob = (ox, oy, sc, rgb, alpha) => {
-      const gr = fxc.createRadialGradient(ox, oy, 0, ox, oy, sc);
-      gr.addColorStop(0, `rgba(${rgb},${alpha})`);
-      gr.addColorStop(Math.max(0.05, 1 - soft), `rgba(${rgb},${alpha})`);
-      gr.addColorStop(1, `rgba(${rgb},0)`);
-      fxc.fillStyle = gr; fxc.beginPath(); fxc.arc(ox, oy, sc, 0, 6.2832); fxc.fill();
-    };
     fxc.save();
+    fxc.globalAlpha = (0.95 - p.z * 0.3) * (p.z < 0.12 ? 0.75 : 1);
     fxc.translate(p.x + Math.sin(t * p.fq + p.ph) * p.sway, p.y);
-    fxc.rotate(p.rot); fxc.scale(w, h);
-    blob(0, 0, 1, mix(lit * 0.55), a);                // the body, in its own shade, so it shows against bright garlands
-    blob(-0.22, -0.2, 0.68, mix(lit), a);             // the side catching the light
+    fxc.rotate(p.rot);
+    fxc.drawImage(petalPicture(p.k, flip > 0 ? 1 : 0, Math.round(p.z * 4)), -w, -h, w * 2, h * 2);
     fxc.restore();
   }
   function drawGlint(gl) {
@@ -1133,23 +1590,33 @@
   function fxFrame(now) {
     fxRaf = 0;
     if (reduce || document.hidden) { fxLast = 0; return; }
-    if (fxLast && now - fxLast < 30) { fxRaf = requestAnimationFrame(fxFrame); return; }   // ~30 frames a second is plenty
+    if (smooth) living.draw(now);                     // with a mouse, the view follows it at full speed
+    if (fxLast && now - fxLast < 30) { fxRaf = requestAnimationFrame(fxFrame); return; }   // ~30 frames a second is plenty for the rest
+    if (!smooth) living.draw(now);
     const dt = fxLast ? Math.min(0.05, (now - fxLast) / 1000) : 0.016, t = now / 1000;
     fxLast = now;
-    const want = Math.min(32, Math.max(14, Math.round((fxW * fxH) / 15000)));
+    const want = Math.min(44, Math.max(20, Math.round((fxW * fxH) / 11000)));
     if (!fxFilled) { fxFilled = true; while (petals.length < want) petals.push(newPetal(false)); }
     while (petals.length < want) petals.push(newPetal(true));
     if (glints.length < 3 && Math.random() < dt * 2.4) { const [gx, gy] = GOLD[(Math.random() * GOLD.length) | 0]; glints.push({ gx, gy, t: 0, life: 0.45 + Math.random() * 0.5, size: Math.random() }); }
     fxc.setTransform(fxDpr, 0, 0, fxDpr, 0, 0);
     fxc.clearRect(0, 0, fxW, fxH);
-    for (let i = glints.length - 1; i >= 0; i--) { const gl = glints[i]; gl.t += dt; if (gl.t >= gl.life) glints.splice(i, 1); else drawGlint(gl); }
     for (let i = petals.length - 1; i >= 0; i--) {
       const p = petals[i];
       p.y += p.vy * dt; p.spin += p.vs * dt; p.rot += p.vr * dt;
       if (p.y > fxH + 30) petals.splice(i, 1);
     }
     petals.sort((a, b) => a.z - b.z);                 // far ones first, so near ones pass in front
-    for (const p of petals) drawPetal(p, t);
+    let i = 0;
+    for (; i < petals.length && petals[i].z < 0.3; i++) drawPetal(petals[i], t);
+    // the far ones fall behind the elephant: rub them out where it stands
+    if (i && living.mask) {
+      fxc.globalCompositeOperation = 'destination-out';
+      fxc.drawImage(living.mask, R.x, R.y, PW * R.s, PH * R.s);
+      fxc.globalCompositeOperation = 'source-over';
+    }
+    for (let g = glints.length - 1; g >= 0; g--) { const gl = glints[g]; gl.t += dt; if (gl.t >= gl.life) glints.splice(g, 1); else drawGlint(gl); }
+    for (; i < petals.length; i++) drawPetal(petals[i], t);
     fxRaf = requestAnimationFrame(fxFrame);
   }
   function fxKick() { if (!fxRaf && !reduce) fxRaf = requestAnimationFrame(fxFrame); }
@@ -1159,15 +1626,14 @@
   // two handfuls, one from each hand
   const twoHands = (n) => { toss(n, 0.42); setTimeout(() => toss(n, 0.58), 260); };
   $('offer').addEventListener('click', (e) => { e.stopPropagation(); twoHands(vw < 760 ? 30 : 38); });
-  // and once by itself, after the name has settled; and again when you reach the end
-  if (!reduce) setTimeout(() => toss(vw < 760 ? 34 : 42, 0.55), 1700);
+  // and again when you reach the end, with a shower of flowers
   if ('IntersectionObserver' in window) {
     let seen = false;
     new IntersectionObserver(([en]) => {
-      if (en.isIntersecting && !seen) { seen = true; twoHands(vw < 760 ? 34 : 42); }
+      if (en.isIntersecting && !seen) { seen = true; finale.classList.add('in'); twoHands(vw < 760 ? 34 : 42); shower(); }
       if (!en.isIntersecting) seen = false;
     }, { threshold: 0.6 }).observe(finale);
-  }
+  } else finale.classList.add('in');
 
   /* ---------- Ganasabha: book a turn ----------
      A test for now: the other bookings are made up, and yours is kept on this phone only. The real app
@@ -1325,6 +1791,15 @@
   function tabsEdge() { tabs.classList.toggle('more', tabs.scrollLeft + tabs.clientWidth < tabs.scrollWidth - 4); }
   tabs.addEventListener('scroll', tabsEdge, { passive: true });
   addEventListener('resize', tabsEdge);
+  // when the visitor changes the day or the filter (not on the 30-second refresh), the rows are dealt out again
+  let dealt = 0;
+  function dealTable() {
+    renderTable();
+    if (reduce) return;
+    [...tbody.rows].forEach((r, i) => r.style.setProperty('--r', Math.min(i, 14)));
+    tbody.classList.remove('deal'); void tbody.offsetWidth; tbody.classList.add('deal');
+    clearTimeout(dealt); dealt = setTimeout(() => tbody.classList.remove('deal'), 900);
+  }
   function renderTable(flash = -1) {
     if (loading) {
       tbody.innerHTML = `<tr class="slots-empty"><td colspan="2">${loadMsg || 'Loading the turns…'}</td></tr>`;
@@ -1356,6 +1831,7 @@
     const t = TIMES[mine.turn];
     pass.innerHTML = `
       <div class="pass-head"><span class="pass-tag">${LIVE ? 'Booked' : 'Test booking'}</span><span>Turn ${mine.turn + 1} of ${TIMES.length}</span></div>
+      <p class="pass-app">THIRUVARPPU SREEKRISHNA GANASABHA</p>
       <p class="pass-ml" lang="ml">നിങ്ങളുടെ ഊഴം</p>
       <p class="pass-name">${esc(mine.name)}</p>
       <p>${esc(mine.art)}${mine.piece ? ` · ${esc(mine.piece)}` : ''}</p>
@@ -1366,7 +1842,7 @@
         <button type="button" data-act="cal">Add to calendar</button>
         <button class="pa-quiet" type="button" data-act="cancel">Cancel my turn</button>
       </div>
-      <span class="pass-stamp" aria-hidden="true">Booked</span>`;
+      <span class="pass-stamp" aria-hidden="true">Booked</span><span class="foil" aria-hidden="true"></span>`;
     if (isNew) { pass.classList.remove('new'); void pass.offsetWidth; pass.classList.add('new'); }
   }
   function renderAll(flash) { renderMeter(); renderTabs(); renderTable(flash); renderPass(false); }
@@ -1437,7 +1913,7 @@
         save(); fillFrom(r.taken); showDay = r.day; setPicked(null);
         renderAll(r.turn); renderPass(true);
         pass.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-        setTimeout(() => twoHands(vw < 760 ? 22 : 28), reduce ? 0 : 450);
+        setTimeout(() => { twoHands(vw < 760 ? 22 : 28); shower(); }, reduce ? 0 : 450);
         if (r.moved) toast('Someone took that time just before you, so you have the next free turn.');
       }).catch((er) => {
         if (er.data && er.data.taken) { fillFrom(er.data.taken); renderAll(); }
@@ -1461,7 +1937,7 @@
     renderAll(turn);
     renderPass(true);
     pass.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-    setTimeout(() => twoHands(vw < 760 ? 22 : 28), reduce ? 0 : 450);   // a handful of betel leaves for the Lord
+    setTimeout(() => { twoHands(vw < 760 ? 22 : 28); shower(); }, reduce ? 0 : 450);   // betel leaves for the Lord, and flowers
   });
   fDay.addEventListener('change', () => setPicked(null));
   form.addEventListener('click', (e) => { if (e.target.id === 'unpick') { setPicked(null); fDay.value = 'any'; } });
@@ -1482,6 +1958,15 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   }
 
+  if (!reduce) {
+    pass.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = pass.getBoundingClientRect(), x = clampTo((e.clientX - r.left) / r.width, 0, 1), y = clampTo((e.clientY - r.top) / r.height, 0, 1);
+      pass.style.setProperty('--ty', `${((x - 0.5) * 9).toFixed(2)}deg`); pass.style.setProperty('--tx', `${((0.5 - y) * 7).toFixed(2)}deg`);
+      pass.style.setProperty('--foil', (1 - x * 0.8 - y * 0.2).toFixed(3));
+    });
+    pass.addEventListener('pointerleave', () => { pass.style.setProperty('--ty', '0deg'); pass.style.setProperty('--tx', '0deg'); pass.style.setProperty('--foil', '.04'); });
+  }
   pass.addEventListener('click', (e) => {
     const b = e.target.closest('[data-act]');
     if (!b || !mine) return;
@@ -1512,12 +1997,25 @@
   tabs.addEventListener('click', (e) => {
     const b = e.target.closest('[data-day]');
     if (!b) return;
+    const was = tabs.querySelector('[aria-selected="true"]'), from = was && was.offsetLeft;
     showDay = Number(b.dataset.day);
-    renderTabs(); renderTable();
+    renderTabs(); dealTable();
+    glide(from);
     const sel = tabs.querySelector('[aria-selected="true"]');
     tabs.scrollTo({ left: sel.offsetLeft - (tabs.clientWidth - sel.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
   });
-  freeOnly.addEventListener('change', () => renderTable());
+  // the red marker slides from the day you were on to the one you chose
+  function glide(from) {
+    const to = tabs.querySelector('[aria-selected="true"]');
+    if (reduce || from === null || !to || !to.animate || from === to.offsetLeft) return;
+    const g = document.createElement('span');
+    g.className = 'glider';
+    Object.assign(g.style, { left: `${to.offsetLeft}px`, top: `${to.offsetTop - 2}px`, width: `${to.offsetWidth}px`, height: `${to.offsetHeight}px` });
+    tabs.append(g); tabs.classList.add('gliding');
+    g.animate([{ transform: `translateX(${from - to.offsetLeft}px)` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.3, .9, .25, 1)' })
+      .onfinish = () => { g.remove(); if (!tabs.querySelector('.glider')) tabs.classList.remove('gliding'); };
+  }
+  freeOnly.addEventListener('change', dealTable);
   tbody.addEventListener('click', (e) => {
     const b = e.target.closest('.take');
     if (!b) return;
@@ -1555,6 +2053,24 @@
   if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => fab.classList.toggle('show', !en.isIntersecting), { threshold: 0.3 }).observe(hero);
   else fab.classList.add('show');
 
+  /* ---------- the name at the top, once the welcome has gone; the section you're in is marked ---------- */
+  const bar = $('bar');
+  const showBar = (on) => { bar.classList.toggle('show', on); bar.inert = !on; };
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([en]) => showBar(!en.isIntersecting), { rootMargin: '-72px 0px 0px 0px' }).observe($('name'));
+    const links = [...bar.querySelectorAll('.bar-nav a')];
+    const mark = new IntersectionObserver((entries) => {
+      for (const en of entries) {
+        const l = links.find((a) => a.hash === `#${en.target.id}`);
+        if (en.isIntersecting) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
+      }
+      const now = links.find((a) => a.hasAttribute('aria-current')), pill = bar.querySelector('.pill');
+      if (now && now.offsetWidth) { pill.style.width = `${now.offsetWidth}px`; pill.style.transform = `translateX(${now.offsetLeft}px)`; }
+      pill.style.opacity = now ? 1 : 0;
+    }, { rootMargin: '-45% 0px -54% 0px' });
+    links.forEach((a) => mark.observe(document.querySelector(a.hash)));
+  } else showBar(true);
+
   /* ---------- the countdown, and during the festival: who's on stage now ---------- */
   const OPEN = Date.UTC(FEST.y, FEST.m - 1, FEST.d) + (6 * 60 - IST) * 60000;
   const CLOSE = OPEN + (FEST.days - 1) * 864e5 + 15 * 3600e3;
@@ -1568,12 +2084,35 @@
     const min = Math.floor((local % 864e5) / 60000);
     return { day: d, min, turn: TIMES.findIndex((t) => min >= t && min < t + TURN) };
   }
+  // like the drum of an old counter: a digit that changes rolls up and the next one follows it
+  function roll(box, txt) {
+    if (box.childElementCount !== txt.length) {
+      box.textContent = '';
+      for (const ch of txt) { const s = document.createElement('span'); s.className = 'dg'; s.dataset.c = ch; s.innerHTML = `<u style="text-decoration:none">${ch}</u>`; box.append(s); }
+      return;
+    }
+    [...txt].forEach((ch, i) => {
+      const s = box.children[i], was = s.dataset.c;
+      if (was === ch) return;
+      s.dataset.c = ch;
+      const cur = s.querySelector('u');
+      cur.textContent = ch;
+      if (reduce || !cur.animate || hero.classList.contains('away')) return;
+      const old = document.createElement('i');
+      old.textContent = was; s.append(old);
+      const how = { duration: 420, easing: 'cubic-bezier(.3, .8, .3, 1)' };
+      cur.animate([{ transform: 'translateY(95%)', opacity: 0.2 }, { transform: 'none', opacity: 1 }], how);
+      old.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-95%)', opacity: 0 }], how).onfinish = () => old.remove();
+    });
+  }
   let lastNowTurn = '';
   function tick() {
     const now = Date.now() + SKEW, el = $('count');
     if (now < OPEN) {
       const s = Math.floor((OPEN - now) / 1000);
-      el.innerHTML = `Starts in <b>${Math.floor(s / 86400)} days</b> · <b>${pad(Math.floor(s % 86400 / 3600))}:${pad(Math.floor(s % 3600 / 60))}:${pad(s % 60)}</b>`;
+      if (!$('cd-days')) el.innerHTML = 'Starts in <b><span id="cd-days"></span> days</b> · <b id="cd-time"></b>';
+      roll($('cd-days'), String(Math.floor(s / 86400)));
+      roll($('cd-time'), `${pad(Math.floor(s % 86400 / 3600))}:${pad(Math.floor(s % 3600 / 60))}:${pad(s % 60)}`);
     } else if (now < CLOSE) {
       const st = stageNow(now), row = st && slots[st.day];
       const on = row && st.turn >= 0 ? row[st.turn] : null;
@@ -1594,11 +2133,11 @@
   // Share the address this page is on (wherever it is hosted); opened from a file, or on this computer, share the home site
   const HOME_URL = 'https://ganasabha.pages.dev/';
   const SHARE_URL = /^https?:$/.test(location.protocol) && !/^(localhost|127\.|\[::1\])/.test(location.hostname) ? location.origin + location.pathname : HOME_URL;
-  const SHARE_TEXT = 'Ganasabha 2027 at Thiruvarppu Sree Krishna Temple: book your turn to sing or play on the temple stage.';
+  const SHARE_TEXT = 'THIRUVARPPU SREEKRISHNA GANASABHA, 15 to 24 April 2027: book your turn to sing or play on the temple stage.';
   document.addEventListener('click', async (e) => {
     if (!(e.target instanceof Element) || !e.target.closest('[data-share]')) return;
     if (navigator.share) {
-      try { await navigator.share({ title: 'Ganasabha 2027', text: SHARE_TEXT, url: SHARE_URL }); return; }
+      try { await navigator.share({ title: 'THIRUVARPPU SREEKRISHNA GANASABHA', text: SHARE_TEXT, url: SHARE_URL }); return; }
       catch (er) { if (er && er.name === 'AbortError') return; }
     }
     window.open(`https://wa.me/?text=${encodeURIComponent(`${SHARE_TEXT} ${SHARE_URL}`)}`, '_blank', 'noopener');
@@ -1614,29 +2153,39 @@
     }, { rootMargin: '-86% 0px 0px 0px' }).observe(tbody);
   }
 
-  /* ---------- cards rise into place as you reach them ---------- */
+  /* ---------- what's off screen stops moving ---------- */
+  if ('IntersectionObserver' in window) {
+    const idle = new IntersectionObserver((entries) => { for (const en of entries) en.target.classList.toggle('away', !en.isIntersecting); }, { rootMargin: '80px' });
+    document.querySelectorAll('.hero, .panel').forEach((s) => idle.observe(s));
+  }
+
+  /* ---------- cards unroll as you reach them ---------- */
   const cards = document.querySelectorAll('.reveal');
   const shown = (card) => {
     card.classList.add('in');
-    if (card.closest('#programme')) showMeter();
+    if (card.closest('#programme')) setTimeout(showMeter, reduce ? 0 : 800);   // once the cloth has dropped past it
   };
   if ('IntersectionObserver' in window && !reduce) {
+    // watch the section, not the card: a card that's still rolled up is clipped to nothing, so it never counts as on screen
     const io = new IntersectionObserver((entries) => {
-      for (const en of entries) if (en.isIntersecting) { io.unobserve(en.target); shown(en.target); }
-    }, { threshold: 0.04, rootMargin: '0px 0px -12% 0px' });
-    cards.forEach((c) => io.observe(c));
+      for (const en of entries) if (en.isIntersecting) { io.unobserve(en.target); shown(en.target.querySelector('.reveal')); }
+    }, { rootMargin: '0px 0px -22% 0px' });
+    cards.forEach((c) => io.observe(c.closest('.panel')));
   } else cards.forEach(shown);
 
   renderAll();
   if (LIVE) refresh().catch(() => { loadMsg = 'We couldn’t reach the booking list. Check your internet: we’ll keep trying.'; renderTable(); });
 
-  const relayout = () => { layout(); fit(); readScroll(); applyZoom(zoomShown); zoomDrawn = zoomShown; render(); kick(); fxSize(); fxKick(); };
-  addEventListener('scroll', () => { readScroll(); kick(); }, { passive: true });
+  const relayout = () => { layout(); fit(); measureShots(); readScroll(); if (!relayout.done) { cam = camTo.slice(); relayout.done = true; } applyCam(); living.size(); living.draw(performance.now()); render(); kick(); fxSize(); fxKick(); };
+  // the page grows and shrinks (a ticket appears, the timetable is filtered): keep the camera's shots in step
+  if ('ResizeObserver' in window) new ResizeObserver(() => { measureShots(); readScroll(); kick(); }).observe($('top'));
+  addEventListener('scroll', () => { scrolled = true; kick(); }, { passive: true });
   let resizing = 0;
   addEventListener('resize', () => { if (!resizing) resizing = requestAnimationFrame(() => { resizing = 0; relayout(); }); });
   wideQ.addEventListener?.('change', relayout);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { readScroll(); kick(); });
   relayout();
+  window.pageReady = true;
 })();
 </script>
 </body>

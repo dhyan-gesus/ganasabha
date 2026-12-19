@@ -44,9 +44,10 @@ once('  <div class="scrim"></div>\n</div>\n',
 
 # betel leaves, the people in front, the temple photo, the elephant emblem
 once("sheet.src = 'media/leaves.webp';", f"sheet.src = '{data('media/leaves.webp', 'image/webp')}';")
+once("map.src = 'media/living.webp';", f"map.src = '{data('media/living.webp', 'image/webp')}';")
 once("people.src = 'media/people-mask.png';", f"people.src = '{data('media/people-mask.png', 'image/png')}';")
 once('src="media/temple-1000.jpg"', f'src="{data("media/temple-1000.jpg", "image/jpeg")}"')
-once('src="media/elephant-128.webp"', f'src="{data("media/elephant-128.webp", "image/webp")}"', count=2)
+once('src="media/elephant-128.webp"', f'src="{data("media/elephant-128.webp", "image/webp")}"', count=3)
 
 # the tab icon and the shortcut icon (the bigger icons and the manifest stay as files beside it)
 once('<link rel="icon" href="favicon-32.png"', f'<link rel="icon" href="{data("favicon-32.png", "image/png")}"')
